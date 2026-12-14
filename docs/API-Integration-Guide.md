@@ -54,14 +54,20 @@ have these fields:
 | `open`     | boolean | `true` for open-weight models (shows an "open" tag) | `false`              |
 | `hue`      | number  | Color hue, 0–360 — sets the model's bar/dot color   | `35`                 |
 | `released` | string  | Release label shown in the detail panel             | `"May 2026"`         |
-| `overall`  | number  | Overall score (Arena Elo in the current design)     | `1541`               |
-| `coding`   | number  | Coding score, e.g. SWE-bench Verified %             | `93.8`               |
-| `reasoning`| number  | Reasoning & logic score (MATH/GPQA composite), %    | `93.5`               |
-| `vision`   | number  | Vision & multimodal score (MMMU/VQAv2 composite), % | `90.5`               |
-| `longctx`  | number  | Long-context & agentic composite (0–100)            | `91`                 |
-| `context`  | number  | Maximum supported context window size in tokens     | `1000000`            |
-| `cost`     | number  | Blended cost, $ per 1M tokens                        | `12.0`               |
-| `speed`    | number  | Output speed, tokens/sec                             | `78`                 |
+| `overall`  | number \| null | Overall score (Arena Elo)                     | `1541`               |
+| `coding`   | number \| null | Coding score, SWE-bench Verified %            | `93.8`               |
+| `reasoning`| number \| null | Reasoning score: Artificial Analysis Intelligence Index when fetched; MATH/GPQA composite % in the snapshot | `65` |
+| `vision`   | number \| null | Vision score: LMArena vision Elo when fetched; MMMU/VQAv2 composite % in the snapshot | `1310` |
+| `longctx`  | number \| null | Long-context & agentic composite (0–100)      | `91`                 |
+| `context`  | number \| null | Maximum supported context window size in tokens | `1000000`          |
+| `cost`     | number \| null | Blended cost, $ per 1M tokens (3 parts input : 1 part output) | `12.0` |
+| `speed`    | number \| null | Output speed, tokens/sec                      | `78`                 |
+| `released_at` | string \| null | Release (catalogue listing) date, ISO `YYYY-MM-DD` | `"2026-11-09"` |
+| `preview`  | boolean | `true` for a preview release (shows a "preview" tag) | `false`            |
+| `variants` | object  | Score field → source entry name, for scores taken from an effort/thinking variant rather than the default | `{"overall": "Claude Fable 5.2 (Max)"}` |
+
+The bundled backend always sends every field; `released_at`, `preview` and
+`variants` are optional for other backends.
 
 ### Minimal example response
 
@@ -109,16 +115,40 @@ have these fields:
   the same lightness/saturation and only the hue varies. Space your labs' hues
   apart (e.g. 30–40° gaps) so colors stay distinguishable.
 - **`open`** only controls the small "open" label in the Labs legend.
-- Numeric fields are used directly for sorting and bar lengths. If a model is
-  missing a metric, the row will still render but that value shows blank/`NaN`;
-  prefer sending `0` or omitting the model if you don't have a score.
+- Numeric fields are used directly for sorting and bar lengths. A score can be
+  `null` (or omitted) when no source has published it: that model is left out
+  of the tab's ranking and the side panel shows `—`. If no model has a value,
+  the tab shows "No data yet". Never send `0` for "unknown": it would be
+  ranked as a real score.
 - **`id`** must be unique — it's used as the React key and for hover tracking.
 
 ---
 
 ## 4. How "last updated" works
 
-On a successful fetch, the badge date is set to **today** automatically:
+The bundled backend sends an `X-Data-Refreshed-At` response header (ISO 8601,
+UTC, e.g. `2026-12-12T09:00:00Z`) whenever it serves fetched data; the header is
+absent while it serves the built-in snapshot. The dashboard reads it and shows
+e.g. **Live · updated 12 Dec 09:00** in local time. Because the page may be on
+another origin, the backend lists the header in CORS `expose_headers`;
+otherwise browsers hide it from JavaScript.
+
+The backend's `/health` endpoint reports the same freshness:
+
+```json
+{
+  "status": "healthy",
+  "last_refresh": "2026-12-12T09:00:00Z",
+  "sources": {
+    "catalogue": { "ok": true,  "at": "2026-12-12T09:00:00Z", "error": null },
+    "overall":   { "ok": false, "at": "2026-12-12T09:00:00Z", "error": "SourceError: ..." }
+  }
+}
+```
+
+`last_refresh` is `null` and `sources` is empty until the first refresh.
+
+For a backend that sends no header, the badge date falls back to **today**:
 
 ```js
 lastUpdated: new Date().toLocaleDateString('en-US',
