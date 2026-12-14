@@ -17,7 +17,7 @@ import os
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import httpx
 from pydantic import BaseModel, Field, ValidationError
@@ -66,6 +66,15 @@ class _Persisted(BaseModel):
 
 def snapshot_state() -> RefreshState:
     return RefreshState(models=list(SNAPSHOT_MODELS), refreshed_at=None, sources={}, from_snapshot=True)
+
+
+def current_state(app: Any) -> RefreshState:
+    """The app's served state; the snapshot if the lifespan has not set one."""
+    return getattr(app.state, "refresh", None) or snapshot_state()
+
+
+def iso_utc(moment: datetime) -> str:
+    return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def load_state(path: Path) -> RefreshState:
