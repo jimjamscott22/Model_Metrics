@@ -197,3 +197,52 @@ without an acceptable source stays `null`. That is an accepted outcome, not a bl
 - The exact flagship regex for each seed lab, checked against real catalogue names.
 - Normalisation rules beyond the basics above.
 - Logging format.
+
+## Builder decisions (2026-12-13)
+
+Verified by fetching each source without a key on 2026-12-13. Fixtures in `backend/tests/fixtures/`
+are trimmed copies of those real responses.
+
+### Sources
+
+| Field | Source and URL | Fields used | Cadence / terms |
+|---|---|---|---|
+| catalogue (name, released_at, context, cost) | OpenRouter model list, `GET https://openrouter.ai/api/v1/models` | `id` (vendor slug before `/`), `name` (strip `"Vendor: "`), `created` (unix time; used as the release date), `context_length`, `pricing.prompt` / `pricing.completion` ($ per token, × 1e6) | Live; public documented endpoint, no key. Ids with a `:` suffix (`:batch`, `:tee`) are serving variants and are skipped. |
+| overall | LMArena leaderboard dataset on Hugging Face (`lmarena-ai/leaderboard-dataset`, config `text`, split `latest`), read as JSON through `https://datasets-server.huggingface.co/filter?...&where="category"='overall'` | `model_name`, `rating` | Republished every few days; CC-BY-4.0, not gated. The old `lmarena/arena-catalog` GitHub repo is archived (Dec 2025) and `lmarena.ai` returns 403 to scripts, so neither is used. The plain `text` config is used, not `text_style_control`, since the site's default view cannot be checked from a script. |
+| vision | Same dataset, config `vision`, category `overall` | `model_name`, `rating` | Same. This is an Elo, so the Vision tab's unit label becomes "LMArena vision Elo". |
+| reasoning | Artificial Analysis Intelligence Index, as embedded by OpenRouter in the same model list (`benchmarks.artificial_analysis.intelligence_index`) | that index | Live with the catalogue. A composite index, so the Reasoning tab's label names it. Attribution to Artificial Analysis is shown in the label. |
+| coding | SWE-bench Verified, `https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json` (board `"Verified"`) | `tags` `"Model: …"` (model id), `reasoning_effort`, `resolved`; a `"Mini: …"` tag marks the standard harness (mini-swe-agent) | **Stale:** the newest Verified result is from 2026-02-26 and no current flagship is listed, so `coding` is `null` for every row today. Kept because the spec names it and it fills in by itself if submissions resume. |
+| longctx | none | | No keyless public source found. Stays `null`. |
+| speed | none | | OpenRouter's per-endpoint `throughput_last_30m` is `null` for every endpoint sampled. Stays `null`. |
+
+### Flagship patterns
+
+Matched against the catalogue name with its `"Vendor: "` prefix removed, and only among models
+whose id starts with the lab's `vendor` slug (added to the config so third-party fine-tunes such as
+`"NVIDIA: Qwen…"` can never match). Each pattern allows an optional ` Preview` suffix.
+
+| Lab | vendor | flagship | Selected today | Why this line |
+|---|---|---|---|---|
+| Anthropic | `anthropic` | `^Claude Fable \d+(\.\d+)?( Preview)?$` | Claude Fable 5.2 | Described as "Anthropic's most capable model"; top price tier. Mythos is the same model behind a verification programme. Opus is the cheaper tier. |
+| OpenAI | `openai` | `^GPT-\d+(\.\d+)? Astra( Preview)?$` | GPT-6.3 Astra | "The flagship model in the GPT-6.3 series". "Astra Pro" is the same model with pro reasoning mode, so it is a variant, not a separate flagship. Sol and Terra are lower tiers. |
+| Google | `google` | `^Gemini \d+(\.\d+)? (Argon\|Carbon)( Preview)?$` | Gemini 4 Carbon | Argon and Carbon share the top price tier; the newer one wins. Neon and Hydrogen are mid / efficiency tiers. |
+| xAI | `x-ai` | `^Grok \d+(\.\d+)?( Preview)?$` | Grok 4.7 | "Multi-Agent" products are excluded by the anchor. |
+| Meta | `meta-llama` | `^Llama \d+(\.\d+)? (Maverick\|Behemoth)( Preview)?$` | Llama 4 Maverick | Largest released Llama 4. |
+| DeepSeek | `deepseek` | `^DeepSeek V\d+(\.\d+)? Pro( \d{4})?( Preview)?$` | DeepSeek V4 Pro 0813 | Pro is the large model; Flash is the small sibling. |
+| Alibaba | `qwen` | `^Qwen ?\d+(\.\d+)? Max( \(\d{4}\))?( Preview)?$` | Qwen4 Max | "Flagship model in Alibaba's Qwen4 series". "Max Prime" is a throughput SKU. |
+| Zhipu | `z-ai` | `^GLM[- ]?\d+(\.\d+)?( Preview)?$` | GLM 5.4 | Flash / FlashX / Prime / Turbo SKUs excluded by the anchor. |
+| MiniMax | `minimax` | `^MiniMax M\d+(\.\d+)?( Preview)?$` | MiniMax M4 | |
+| Mistral AI | `mistralai` | `^Mistral Large \d+( \d{4})?( Preview)?$` | Mistral Large 4 | |
+
+### Normalisation and variants
+
+- Lower-case; strip a `vendor/` or `Vendor: ` prefix; turn `-`, `_`, `(`, `)`, `,` into spaces; join
+  version numbers written with a dash (`opus-4-5` → `opus 4.5`); drop date tokens (`20261105`,
+  `2026-11-05`, a trailing 4-digit `1105`); collapse spaces.
+- Size tokens (`17B`, `128E`) are kept, because they separate siblings (`Qwen3 30B` vs `Qwen3 235B`).
+  As a result Arena's `Llama 4 Maverick 17B 128E Instruct` does not match the catalogue's
+  `Llama 4 Maverick`, and Meta's `overall` is `null`.
+- Variant ranks: default 0; effort low 1, medium 2, high 3, xhigh 4, max 5; thinking/reasoning 6
+  (plus the effort level when both are present). Arena lists most current models only with an effort
+  suffix (e.g. `Claude Fable 5.2 (Max)`), so those scores are used and recorded in `variants`.
+- "Preview" is not a variant marker: a preview and its final release are different models.

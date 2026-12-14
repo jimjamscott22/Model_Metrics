@@ -1,0 +1,216 @@
+{
+ "features": [
+  {
+   "feature_idx": 0,
+   "name": "model_name",
+   "type": {
+    "dtype": "string",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 1,
+   "name": "organization",
+   "type": {
+    "dtype": "string",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 2,
+   "name": "license",
+   "type": {
+    "dtype": "string",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 3,
+   "name": "rating",
+   "type": {
+    "dtype": "float64",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 4,
+   "name": "rating_lower",
+   "type": {
+    "dtype": "float64",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 5,
+   "name": "rating_upper",
+   "type": {
+    "dtype": "float64",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 6,
+   "name": "variance",
+   "type": {
+    "dtype": "float64",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 7,
+   "name": "vote_count",
+   "type": {
+    "dtype": "int64",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 8,
+   "name": "rank",
+   "type": {
+    "dtype": "int64",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 9,
+   "name": "category",
+   "type": {
+    "dtype": "string",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 10,
+   "name": "leaderboard_publish_date",
+   "type": {
+    "dtype": "string",
+    "_type": "Value"
+   }
+  }
+ ],
+ "rows": [
+  {
+   "row_idx": 0,
+   "row": {
+    "model_name": "Claude Opus 5.5 (High)",
+    "organization": "anthropic",
+    "license": "Proprietary",
+    "rating": 1320.7307133518605,
+    "rating_lower": 1311.8629106082037,
+    "rating_upper": 1329.5985160955172,
+    "variance": 20.47084953163643,
+    "vote_count": 6457,
+    "rank": 3,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-25"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 1,
+   "row": {
+    "model_name": "Claude Fable 5.2 (Max)",
+    "organization": "anthropic",
+    "license": "Proprietary",
+    "rating": 1309.695572669412,
+    "rating_lower": 1294.7286754292522,
+    "rating_upper": 1324.6624699095719,
+    "variance": 58.3132667701042,
+    "vote_count": 1776,
+    "rank": 11,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-25"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 2,
+   "row": {
+    "model_name": "GLM-5.3-Flash",
+    "organization": "zai",
+    "license": "MIT",
+    "rating": 1296.3732509368374,
+    "rating_lower": 1291.147316067869,
+    "rating_upper": 1301.5991858058057,
+    "variance": 7.109381234956216,
+    "vote_count": 38935,
+    "rank": 22,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-25"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 3,
+   "row": {
+    "model_name": "GPT-6.1 Sol (Max)",
+    "organization": "openai",
+    "license": "Proprietary",
+    "rating": 1283.3150777948033,
+    "rating_lower": 1274.0250231336095,
+    "rating_upper": 1292.6051324559971,
+    "variance": 22.466755375077792,
+    "vote_count": 5555,
+    "rank": 33,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-25"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 4,
+   "row": {
+    "model_name": "Mistral Large 4",
+    "organization": "mistral",
+    "license": "Modified MIT",
+    "rating": 1245.4135690995158,
+    "rating_lower": 1234.8557879884986,
+    "rating_upper": 1255.971350210533,
+    "variance": 29.016773884878415,
+    "vote_count": 4410,
+    "rank": 69,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-25"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 5,
+   "row": {
+    "model_name": "Grok 4.7 (xHigh)",
+    "organization": "xai",
+    "license": "Proprietary",
+    "rating": 1230.3173205958192,
+    "rating_lower": 1222.3265892939544,
+    "rating_upper": 1238.308051897684,
+    "variance": 16.621754838195958,
+    "vote_count": 8429,
+    "rank": 81,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-25"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 6,
+   "row": {
+    "model_name": "Llama 4 Maverick 17B 128E Instruct",
+    "organization": "meta",
+    "license": "Llama 4",
+    "rating": 1141.6495942342433,
+    "rating_lower": 1132.5944154276729,
+    "rating_upper": 1150.7047730408137,
+    "variance": 21.345084522901722,
+    "vote_count": 6907,
+    "rank": 125,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-25"
+   },
+   "truncated_cells": []
+  }
+ ],
+ "num_rows_total": 7,
+ "num_rows_per_page": 100,
+ "partial": false
+}

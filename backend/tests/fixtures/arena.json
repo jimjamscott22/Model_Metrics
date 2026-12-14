@@ -1,0 +1,420 @@
+{
+ "features": [
+  {
+   "feature_idx": 0,
+   "name": "model_name",
+   "type": {
+    "dtype": "string",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 1,
+   "name": "organization",
+   "type": {
+    "dtype": "string",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 2,
+   "name": "license",
+   "type": {
+    "dtype": "string",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 3,
+   "name": "rating",
+   "type": {
+    "dtype": "float64",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 4,
+   "name": "rating_lower",
+   "type": {
+    "dtype": "float64",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 5,
+   "name": "rating_upper",
+   "type": {
+    "dtype": "float64",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 6,
+   "name": "variance",
+   "type": {
+    "dtype": "float64",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 7,
+   "name": "vote_count",
+   "type": {
+    "dtype": "float64",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 8,
+   "name": "rank",
+   "type": {
+    "dtype": "float64",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 9,
+   "name": "category",
+   "type": {
+    "dtype": "string",
+    "_type": "Value"
+   }
+  },
+  {
+   "feature_idx": 10,
+   "name": "leaderboard_publish_date",
+   "type": {
+    "dtype": "string",
+    "_type": "Value"
+   }
+  }
+ ],
+ "rows": [
+  {
+   "row_idx": 0,
+   "row": {
+    "model_name": "Gemini 4 Carbon (High)",
+    "organization": "google",
+    "license": "Proprietary",
+    "rating": 1538.8733656178997,
+    "rating_lower": 1529.316314120831,
+    "rating_upper": 1548.4304171149683,
+    "variance": 23.77670504381913,
+    "vote_count": 4255.0,
+    "rank": 1.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 1,
+   "row": {
+    "model_name": "Gemini 4 Argon (High)",
+    "organization": "google",
+    "license": "Proprietary",
+    "rating": 1527.6707454486746,
+    "rating_lower": 1522.6761688503434,
+    "rating_upper": 1532.6653220470062,
+    "variance": 6.493833869105634,
+    "vote_count": 28856.0,
+    "rank": 2.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 2,
+   "row": {
+    "model_name": "Gemini 4 Neon (High)",
+    "organization": "google",
+    "license": "Proprietary",
+    "rating": 1522.8896905416118,
+    "rating_lower": 1514.4615620110144,
+    "rating_upper": 1531.3178190722097,
+    "variance": 18.491243520720783,
+    "vote_count": 5611.0,
+    "rank": 3.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 3,
+   "row": {
+    "model_name": "Claude Opus 5.5 (High)",
+    "organization": "anthropic",
+    "license": "Proprietary",
+    "rating": 1514.1182801107798,
+    "rating_lower": 1508.4813900458362,
+    "rating_upper": 1519.7551701757238,
+    "variance": 8.27147474107819,
+    "vote_count": 18959.0,
+    "rank": 4.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 4,
+   "row": {
+    "model_name": "Claude Fable 5.1 (Max)",
+    "organization": "anthropic",
+    "license": "Proprietary",
+    "rating": 1511.7703155455783,
+    "rating_lower": 1506.5015454459635,
+    "rating_upper": 1517.0390856451932,
+    "variance": 7.226405295053676,
+    "vote_count": 22920.0,
+    "rank": 5.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 5,
+   "row": {
+    "model_name": "Claude Fable 5.2 (Max)",
+    "organization": "anthropic",
+    "license": "Proprietary",
+    "rating": 1477.2239486461922,
+    "rating_lower": 1468.8465947697787,
+    "rating_upper": 1485.6013025226061,
+    "variance": 18.26911630357741,
+    "vote_count": 5842.0,
+    "rank": 27.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 6,
+   "row": {
+    "model_name": "GLM-5.3 (Max)",
+    "organization": "zai",
+    "license": "MIT",
+    "rating": 1474.5716420587655,
+    "rating_lower": 1470.059439110376,
+    "rating_upper": 1479.083845007155,
+    "variance": 5.300063438862698,
+    "vote_count": 35486.0,
+    "rank": 30.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 7,
+   "row": {
+    "model_name": "GLM-5.3-Flash",
+    "organization": "zai",
+    "license": "MIT",
+    "rating": 1471.739804277805,
+    "rating_lower": 1467.4759726009797,
+    "rating_upper": 1476.0036359546298,
+    "variance": 4.73264491873762,
+    "vote_count": 57426.0,
+    "rank": 32.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 8,
+   "row": {
+    "model_name": "DeepSeek-V4-Pro",
+    "organization": "deepseek",
+    "license": "MIT",
+    "rating": 1451.3484307730323,
+    "rating_lower": 1447.4527939242234,
+    "rating_upper": 1455.2440676218412,
+    "variance": 3.9505789769354527,
+    "vote_count": 56644.0,
+    "rank": 53.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 9,
+   "row": {
+    "model_name": "GPT-6.1 Sol (Max)",
+    "organization": "openai",
+    "license": "Proprietary",
+    "rating": 1445.7343463885259,
+    "rating_lower": 1439.929993291375,
+    "rating_upper": 1451.5386994856767,
+    "variance": 8.77023975759237,
+    "vote_count": 16525.0,
+    "rank": 65.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 10,
+   "row": {
+    "model_name": "DeepSeek-V4-Pro Preview (High)",
+    "organization": "deepseek",
+    "license": "MIT",
+    "rating": 1445.0029880609873,
+    "rating_lower": 1441.038658557446,
+    "rating_upper": 1448.967317564529,
+    "variance": 4.09113025707504,
+    "vote_count": 54019.0,
+    "rank": 67.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 11,
+   "row": {
+    "model_name": "DeepSeek-V4-Pro (High, 20260813)",
+    "organization": "deepseek",
+    "license": "MIT",
+    "rating": 1444.5607293394455,
+    "rating_lower": 1437.9293958521052,
+    "rating_upper": 1451.1920628267853,
+    "variance": 11.447365668329658,
+    "vote_count": 9529.0,
+    "rank": 70.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 12,
+   "row": {
+    "model_name": "DeepSeek-V4-Flash",
+    "organization": "deepseek",
+    "license": "MIT",
+    "rating": 1431.8089451323121,
+    "rating_lower": 1427.7778748570777,
+    "rating_upper": 1435.8400154075466,
+    "variance": 4.230040805420876,
+    "vote_count": 51186.0,
+    "rank": 95.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 13,
+   "row": {
+    "model_name": "Grok 4.6 (High)",
+    "organization": "xai",
+    "license": "Proprietary",
+    "rating": 1430.1017661392066,
+    "rating_lower": 1425.44066140237,
+    "rating_upper": 1434.762870876043,
+    "variance": 5.655637189372468,
+    "vote_count": 34413.0,
+    "rank": 98.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 14,
+   "row": {
+    "model_name": "Mistral Large 3",
+    "organization": "mistral",
+    "license": "Apache 2.0",
+    "rating": 1428.6973379730562,
+    "rating_lower": 1425.9078471552543,
+    "rating_upper": 1431.486828790858,
+    "variance": 2.0256000092158506,
+    "vote_count": 88330.0,
+    "rank": 100.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 15,
+   "row": {
+    "model_name": "Mistral Large 4",
+    "organization": "mistral",
+    "license": "Modified MIT",
+    "rating": 1413.6650228865892,
+    "rating_lower": 1406.5459303810403,
+    "rating_upper": 1420.7841153921377,
+    "variance": 13.193289442421829,
+    "vote_count": 10705.0,
+    "rank": 140.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 16,
+   "row": {
+    "model_name": "GPT-6.2 Astra (Max)",
+    "organization": "openai",
+    "license": "Proprietary",
+    "rating": 1413.329882319853,
+    "rating_lower": 1404.6807423535006,
+    "rating_upper": 1421.9790222862057,
+    "variance": 19.473753500770496,
+    "vote_count": 5268.0,
+    "rank": 142.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 17,
+   "row": {
+    "model_name": "Grok 4.7 (xHigh)",
+    "organization": "xai",
+    "license": "Proprietary",
+    "rating": 1400.5535384650093,
+    "rating_lower": 1395.4810533611048,
+    "rating_upper": 1405.6260235689138,
+    "variance": 6.698003630996502,
+    "vote_count": 26362.0,
+    "rank": 163.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  },
+  {
+   "row_idx": 18,
+   "row": {
+    "model_name": "Llama 4 Maverick 17B 128E Instruct",
+    "organization": "meta",
+    "license": "Llama 4",
+    "rating": 1287.2489017527905,
+    "rating_lower": 1282.9869047600973,
+    "rating_upper": 1291.5108987454842,
+    "variance": 4.728572975421293,
+    "vote_count": 39384.0,
+    "rank": 271.0,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-11-22"
+   },
+   "truncated_cells": []
+  }
+ ],
+ "num_rows_total": 19,
+ "num_rows_per_page": 100,
+ "partial": false
+}

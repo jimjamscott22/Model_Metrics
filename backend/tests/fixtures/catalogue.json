@@ -1,0 +1,484 @@
+{
+ "data": [
+  {
+   "id": "anthropic/claude-fable-5.2",
+   "canonical_slug": "anthropic/claude-fable-5.2-20261109",
+   "name": "Anthropic: Claude Fable 5.2",
+   "created": 1794253781,
+   "context_length": 1000000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000008",
+    "completion": "0.00004"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 65,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "anthropic/claude-fable-5.2:batch",
+   "canonical_slug": "anthropic/claude-fable-5.2-20261109",
+   "name": "Anthropic: Claude Fable 5.2 (batch)",
+   "created": 1794253781,
+   "context_length": 1000000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000004",
+    "completion": "0.00002"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 65,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "anthropic/claude-mythos-5.2",
+   "canonical_slug": "anthropic/claude-mythos-5.2-20261109",
+   "name": "Anthropic: Claude Mythos 5.2",
+   "created": 1794189415,
+   "context_length": 1000000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000008",
+    "completion": "0.00004"
+   }
+  },
+  {
+   "id": "anthropic/claude-opus-5.5",
+   "canonical_slug": "anthropic/claude-opus-5.5-20260921",
+   "name": "Anthropic: Claude Opus 5.5",
+   "created": 1790094732,
+   "context_length": 1000000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000004",
+    "completion": "0.00002"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 59,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "anthropic/claude-haiku-5.5",
+   "canonical_slug": "anthropic/claude-haiku-5.5-20261007",
+   "name": "Anthropic: Claude Haiku 5.5",
+   "created": 1791397883,
+   "context_length": 1000000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.0000001",
+    "completion": "0.0000005"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 37,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "openai/gpt-6.3-astra",
+   "canonical_slug": "openai/gpt-6.3-astra-20261211",
+   "name": "OpenAI: GPT-6.3 Astra",
+   "created": 1796996550,
+   "context_length": 1050000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000008",
+    "completion": "0.00004"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 64,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "openai/gpt-6.2-astra-pro",
+   "canonical_slug": "openai/gpt-6.2-astra-pro-20261117",
+   "name": "OpenAI: GPT-6.2 Astra Pro",
+   "created": 1794938432,
+   "context_length": 1050000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000008",
+    "completion": "0.00004"
+   }
+  },
+  {
+   "id": "openai/gpt-6.2-astra",
+   "canonical_slug": "openai/gpt-6.2-astra-20261117",
+   "name": "OpenAI: GPT-6.2 Astra",
+   "created": 1794938423,
+   "context_length": 1050000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000008",
+    "completion": "0.00004"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 62,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "openai/gpt-6.2-sol",
+   "canonical_slug": "openai/gpt-6.2-sol-20261117",
+   "name": "OpenAI: GPT-6.2 Sol",
+   "created": 1794938371,
+   "context_length": 1050000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000002",
+    "completion": "0.00001"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 57,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "google/gemini-4-carbon",
+   "canonical_slug": "google/gemini-4-carbon-20261110",
+   "name": "Google: Gemini 4 Carbon",
+   "created": 1794326871,
+   "context_length": 1048576,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000004",
+    "completion": "0.00002"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 60,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "google/gemini-4-argon",
+   "canonical_slug": "google/gemini-4-argon-20261013",
+   "name": "Google: Gemini 4 Argon",
+   "created": 1791907477,
+   "context_length": 1048576,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000004",
+    "completion": "0.00002"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 51,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "google/gemini-4-neon",
+   "canonical_slug": "google/gemini-4-neon-20261118",
+   "name": "Google: Gemini 4 Neon",
+   "created": 1795006977,
+   "context_length": 1048576,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000003",
+    "completion": "0.000015"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 62,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "google/gemini-3.1-pro-preview",
+   "canonical_slug": "google/gemini-3.1-pro-preview-20260219",
+   "name": "Google: Gemini 3.1 Pro Preview",
+   "created": 1771509627,
+   "context_length": 1048576,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000002",
+    "completion": "0.000012"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": null,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "google/gemini-3.8-flash",
+   "canonical_slug": "google/gemini-3.8-flash-20260902",
+   "name": "Google: Gemini 3.8 Flash",
+   "created": 1788362056,
+   "context_length": 1048576,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000000825",
+    "completion": "0.000004125"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 31,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "x-ai/grok-4.7",
+   "canonical_slug": "x-ai/grok-4.7-20260916",
+   "name": "SpaceXSI: Grok 4.7",
+   "created": 1790007541,
+   "context_length": 500000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000002",
+    "completion": "0.000006"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 35,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "x-ai/grok-4.20-multi-agent",
+   "canonical_slug": "x-ai/grok-4.20-multi-agent-20260309",
+   "name": "SpaceXSI: Grok 4.20 Multi-Agent",
+   "created": 1774979158,
+   "context_length": 2000000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.00000125",
+    "completion": "0.0000025"
+   }
+  },
+  {
+   "id": "qwen/qwen4-max",
+   "canonical_slug": "qwen/qwen4-max-20261115",
+   "name": "Qwen: Qwen4 Max",
+   "created": 1794795526,
+   "context_length": 1000000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000001425",
+    "completion": "0.000004275"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 43,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "qwen/qwen3.8-max-prime",
+   "canonical_slug": "qwen/qwen3.8-max-prime-20260923",
+   "name": "Qwen: Qwen3.8 Max Prime",
+   "created": 1790191228,
+   "context_length": 1000000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.000004",
+    "completion": "0.000012"
+   }
+  },
+  {
+   "id": "z-ai/glm-5.4",
+   "canonical_slug": "z-ai/glm-5.4-20261202",
+   "name": "Z.ai: GLM 5.4",
+   "created": 1796186836,
+   "context_length": 1048576,
+   "is_open_weight": true,
+   "pricing": {
+    "prompt": "0.0000014",
+    "completion": "0.0000044"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 42,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "z-ai/glm-5.3-flash",
+   "canonical_slug": "z-ai/glm-5.3-flash-20260826",
+   "name": "Z.ai: GLM 5.3 Flash",
+   "created": 1787752741,
+   "context_length": 1048576,
+   "is_open_weight": true,
+   "pricing": {
+    "prompt": "0.000000074",
+    "completion": "0.00000024"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 28,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "minimax/minimax-m4",
+   "canonical_slug": "minimax/minimax-m4-20261203",
+   "name": "MiniMax: MiniMax M4",
+   "created": 1796311489,
+   "context_length": 1000000,
+   "is_open_weight": false,
+   "pricing": {
+    "prompt": "0.0000008",
+    "completion": "0.0000031"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 47,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "mistralai/mistral-large-4-0",
+   "canonical_slug": "mistralai/mistral-large-4-0-20261006",
+   "name": "Mistral: Mistral Large 4",
+   "created": 1791294122,
+   "context_length": 1048576,
+   "is_open_weight": true,
+   "pricing": {
+    "prompt": "0.0000007",
+    "completion": "0.0000021"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 26,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "mistralai/mistral-small-2603",
+   "canonical_slug": "mistralai/mistral-small-2603",
+   "name": "Mistral: Mistral Small 4",
+   "created": 1773695685,
+   "context_length": 262144,
+   "is_open_weight": true,
+   "pricing": {
+    "prompt": "0.00000015",
+    "completion": "0.0000006"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 4,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "deepseek/deepseek-v4-pro-0813",
+   "canonical_slug": "deepseek/deepseek-v4-pro-20260813",
+   "name": "DeepSeek: DeepSeek V4 Pro 0813",
+   "created": 1786549364,
+   "context_length": 1048576,
+   "is_open_weight": true,
+   "pricing": {
+    "prompt": "0.00000055",
+    "completion": "0.000002"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 23,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "deepseek/deepseek-v4-pro",
+   "canonical_slug": "deepseek/deepseek-v4-pro-20260423",
+   "name": "DeepSeek: DeepSeek V4 Pro 0423",
+   "created": 1777000679,
+   "context_length": 1048576,
+   "is_open_weight": true,
+   "pricing": {
+    "prompt": "0.00000089",
+    "completion": "0.0000015069"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": 21,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash",
+   "canonical_slug": "deepseek/deepseek-v4.1-flash-20260910",
+   "name": "DeepSeek: DeepSeek V4.1 Flash",
+   "created": 1789021285,
+   "context_length": 1048576,
+   "is_open_weight": true,
+   "pricing": {
+    "prompt": "0.0000000498",
+    "completion": "0.0000001992"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": null,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "meta-llama/llama-4-maverick",
+   "canonical_slug": "meta-llama/llama-4-maverick-17b-128e-instruct",
+   "name": "Meta: Llama 4 Maverick",
+   "created": 1743881822,
+   "context_length": 524288,
+   "is_open_weight": true,
+   "pricing": {
+    "prompt": "0.00000035",
+    "completion": "0.000001"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": null,
+     "coding_index": null
+    }
+   }
+  },
+  {
+   "id": "meta-llama/llama-4-scout",
+   "canonical_slug": "meta-llama/llama-4-scout-17b-16e-instruct",
+   "name": "Meta: Llama 4 Scout",
+   "created": 1743881519,
+   "context_length": 1310720,
+   "is_open_weight": true,
+   "pricing": {
+    "prompt": "0.0000001",
+    "completion": "0.0000003"
+   },
+   "benchmarks": {
+    "artificial_analysis": {
+     "intelligence_index": null,
+     "coding_index": null
+    }
+   }
+  }
+ ]
+}
