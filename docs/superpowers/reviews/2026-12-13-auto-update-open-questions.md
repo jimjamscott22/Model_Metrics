@@ -19,9 +19,9 @@ under each one.
   ($8 / $40 per 1M). Opus 5.5 is described as "Anthropic's flagship model" but costs half as much.
   Mythos is the same model as Fable behind a verification programme, so it is excluded.
 - **Alternative:** `^Claude Opus …` (Opus 5.5 today). That is a one-line edit in `backend/app/labs.toml`.
-- [ ] Keep Fable
+- [x] Keep Fable
 - [ ] Switch to Opus
-- Answer:
+- Answer: keep Fable (owner, 2026-12-13).
 
 ### 2. Google's flagship line: Argon, Carbon, or both?
 
@@ -31,9 +31,9 @@ under each one.
   reasoning model" and Carbon "a frontier Gemini 4 model". Carbon is newer and ranks #1 on LMArena.
 - **Risk:** if Google releases a new Argon after Carbon, the row switches to Argon.
 - [ ] Keep "newest of Argon or Carbon"
-- [ ] Argon only
+- [x] Argon only
 - [ ] Carbon only
-- Answer:
+- Answer: Argon only (owner, 2026-12-13). Pattern is now `^Gemini \d+(\.\d+)? Argon( Preview)?$`, which picks Gemini 4 Argon.
 
 ### 3. Coding has no current data. Keep SWE-bench Verified?
 

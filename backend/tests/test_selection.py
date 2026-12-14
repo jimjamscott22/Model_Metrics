@@ -79,7 +79,7 @@ def test_seed_patterns_against_catalogue_fixture():
     assert names == {
         "Anthropic": "Claude Fable 5.2",
         "OpenAI": "GPT-6.3 Astra",
-        "Google": "Gemini 4 Carbon",
+        "Google": "Gemini 4 Argon",
         "xAI": "Grok 4.7",
         "Meta": "Llama 4 Maverick",
         "DeepSeek": "DeepSeek V4 Pro 0813",

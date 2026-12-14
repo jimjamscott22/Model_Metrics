@@ -29,7 +29,7 @@ name = "Google"
 vendor = "google"
 hue = 220
 open = false
-flagship = '^Gemini \d+(\.\d+)? (Argon|Carbon)( Preview)?$'
+flagship = '^Gemini \d+(\.\d+)? Argon( Preview)?$'
 
 [[lab]]
 name = "xAI"

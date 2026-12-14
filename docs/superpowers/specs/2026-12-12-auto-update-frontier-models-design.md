@@ -223,9 +223,9 @@ whose id starts with the lab's `vendor` slug (added to the config so third-party
 
 | Lab | vendor | flagship | Selected today | Why this line |
 |---|---|---|---|---|
-| Anthropic | `anthropic` | `^Claude Fable \d+(\.\d+)?( Preview)?$` | Claude Fable 5.2 | Described as "Anthropic's most capable model"; top price tier. Mythos is the same model behind a verification programme. Opus is the cheaper tier. |
+| Anthropic | `anthropic` | `^Claude Fable \d+(\.\d+)?( Preview)?$` | Claude Fable 5.2 | Owner confirmed, 2026-12-13. Described as "Anthropic's most capable model"; top price tier. Mythos is the same model behind a verification programme. Opus is the cheaper tier. |
 | OpenAI | `openai` | `^GPT-\d+(\.\d+)? Astra( Preview)?$` | GPT-6.3 Astra | "The flagship model in the GPT-6.3 series". "Astra Pro" is the same model with pro reasoning mode, so it is a variant, not a separate flagship. Sol and Terra are lower tiers. |
-| Google | `google` | `^Gemini \d+(\.\d+)? (Argon\|Carbon)( Preview)?$` | Gemini 4 Carbon | Argon and Carbon share the top price tier; the newer one wins. Neon and Hydrogen are mid / efficiency tiers. |
+| Google | `google` | `^Gemini \d+(\.\d+)? Argon( Preview)?$` | Gemini 4 Argon | Described as "Google's flagship reasoning model" (owner's decision, 2026-12-13). Carbon, Neon and Hydrogen are other lines. |
 | xAI | `x-ai` | `^Grok \d+(\.\d+)?( Preview)?$` | Grok 4.7 | "Multi-Agent" products are excluded by the anchor. |
 | Meta | `meta-llama` | `^Llama \d+(\.\d+)? (Maverick\|Behemoth)( Preview)?$` | Llama 4 Maverick | Largest released Llama 4. |
 | DeepSeek | `deepseek` | `^DeepSeek V\d+(\.\d+)? Pro( \d{4})?( Preview)?$` | DeepSeek V4 Pro 0813 | Pro is the large model; Flash is the small sibling. |
