@@ -48,9 +48,6 @@
         <div style="width:7px; height:7px; border-radius:50%; background:oklch(0.6 0.16 145);"></div>
         <span style="font-size:12.5px; font-weight:600; color:oklch(0.4 0.08 145);">{{ dataSourceLabel }} &middot; {{ lastUpdated }}</span>
       </div>
-      <div style="font-size:12px; color:oklch(0.55 0.01 95); padding:7px 12px; border-radius:100px; border:1px dashed oklch(0.82 0.005 95);">
-        Daily API sync coming soon
-      </div>
     </div>
   </div>
 
@@ -79,7 +76,10 @@
       <sc-if value="{{ isCostSpeed }}" hint-placeholder-val="{{ false }}">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px;">
           <div>
-            <div style="font-size:12.5px; font-weight:600; color:oklch(0.5 0.01 95); margin-bottom:14px; text-transform:uppercase; letter-spacing:0.04em;">Cost &middot; $ / 1M tokens (blended)</div>
+            <div style="font-size:12.5px; font-weight:600; color:oklch(0.5 0.01 95); margin-bottom:14px; text-transform:uppercase; letter-spacing:0.04em;">Cost &middot; $ / 1M tokens (blended 3:1 in:out)</div>
+            <sc-if value="{{ costEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:12.5px; color:oklch(0.55 0.01 95); padding:6px 0;">No data yet</div>
+            </sc-if>
             <sc-for list="{{ costRows }}" as="row" hint-placeholder-count="10">
               <div
                 onMouseEnter="{{ row.onEnter }}"
@@ -89,7 +89,7 @@
                 <div style="width:16px; font-size:12px; font-weight:600; color:oklch(0.55 0.01 95); flex:none;">{{ row.rank }}</div>
                 <div style="width:8px; height:8px; border-radius:50%; flex:none; background:{{ row.color }};"></div>
                 <div style="width:112px; flex:none; overflow:hidden;">
-                  <div style="font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ row.name }}</div>
+                  <div style="font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ row.name }}<sc-if value="{{ row.preview }}" hint-placeholder-val="{{ false }}"><span style="margin-left:5px; padding:1px 5px; border-radius:4px; font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:oklch(0.45 0.1 60); background:oklch(0.95 0.04 80);">preview</span></sc-if></div>
                 </div>
                 <div style="flex:1; height:16px; background:oklch(0.96 0.004 95); border-radius:5px; overflow:hidden; position:relative;">
                   <div style="{{ row.barStyle }}"></div>
@@ -100,6 +100,9 @@
           </div>
           <div>
             <div style="font-size:12.5px; font-weight:600; color:oklch(0.5 0.01 95); margin-bottom:14px; text-transform:uppercase; letter-spacing:0.04em;">Speed &middot; output tok/sec</div>
+            <sc-if value="{{ speedEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:12.5px; color:oklch(0.55 0.01 95); padding:6px 0;">No data yet</div>
+            </sc-if>
             <sc-for list="{{ speedRows }}" as="row" hint-placeholder-count="10">
               <div
                 onMouseEnter="{{ row.onEnter }}"
@@ -109,7 +112,7 @@
                 <div style="width:16px; font-size:12px; font-weight:600; color:oklch(0.55 0.01 95); flex:none;">{{ row.rank }}</div>
                 <div style="width:8px; height:8px; border-radius:50%; flex:none; background:{{ row.color }};"></div>
                 <div style="width:112px; flex:none; overflow:hidden;">
-                  <div style="font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ row.name }}</div>
+                  <div style="font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ row.name }}<sc-if value="{{ row.preview }}" hint-placeholder-val="{{ false }}"><span style="margin-left:5px; padding:1px 5px; border-radius:4px; font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:oklch(0.45 0.1 60); background:oklch(0.95 0.04 80);">preview</span></sc-if></div>
                 </div>
                 <div style="flex:1; height:16px; background:oklch(0.96 0.004 95); border-radius:5px; overflow:hidden; position:relative;">
                   <div style="{{ row.barStyle }}"></div>
@@ -123,6 +126,9 @@
 
       <sc-if value="{{ isSingleMetric }}" hint-placeholder-val="{{ true }}">
         <div>
+          <sc-if value="{{ mainEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:13px; color:oklch(0.55 0.01 95); padding:18px 0;">No data yet &mdash; no public source has published this score for the tracked models.</div>
+          </sc-if>
           <sc-for list="{{ mainRows }}" as="row" hint-placeholder-count="10">
             <div
               onMouseEnter="{{ row.onEnter }}"
@@ -132,7 +138,7 @@
               <div style="width:20px; font-size:13px; font-weight:700; color:oklch(0.55 0.01 95); flex:none;">{{ row.rank }}</div>
               <div style="width:9px; height:9px; border-radius:50%; flex:none; background:{{ row.color }};"></div>
               <div style="width:190px; flex:none; overflow:hidden;">
-                <div style="font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ row.name }}</div>
+                <div style="font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ row.name }}<sc-if value="{{ row.preview }}" hint-placeholder-val="{{ false }}"><span style="margin-left:5px; padding:1px 5px; border-radius:4px; font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:oklch(0.45 0.1 60); background:oklch(0.95 0.04 80);">preview</span></sc-if></div>
                 <div style="font-size:11px; color:oklch(0.55 0.01 95); font-weight:500;">{{ row.lab }}</div>
               </div>
               <div style="flex:1; height:26px; background:oklch(0.96 0.004 95); border-radius:6px; overflow:hidden; position:relative;">
@@ -154,29 +160,30 @@
         <div style="display:flex; align-items:center; gap:9px; margin-bottom:4px;">
           <div style="width:11px; height:11px; border-radius:50%; background:{{ detail.color }}; flex:none;"></div>
           <div style="font-size:18px; font-weight:800; letter-spacing:-0.01em;">{{ detail.name }}</div>
+          <sc-if value="{{ detail.preview }}" hint-placeholder-val="{{ false }}"><span style="padding:1px 6px; border-radius:4px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:oklch(0.45 0.1 60); background:oklch(0.95 0.04 80);">preview</span></sc-if>
         </div>
         <div style="font-size:12.5px; color:oklch(0.5 0.01 95); margin-bottom:16px;">{{ detail.lab }} &middot; released {{ detail.released }}</div>
 
         <div style="display:flex; flex-direction:column; gap:9px;">
           <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-top:1px solid oklch(0.94 0.004 95);">
             <span style="font-size:12.5px; color:oklch(0.5 0.01 95);">Overall (Arena Elo)</span>
-            <span style="font-size:13px; font-weight:700; font-family:'JetBrains Mono',monospace;">{{ detail.overall }}</span>
+            <span style="text-align:right;"><span style="font-size:13px; font-weight:700; font-family:'JetBrains Mono',monospace;">{{ detail.overall }}</span><span style="display:block; font-size:10.5px; color:oklch(0.6 0.01 95); font-weight:500;">{{ detail.overallVariant }}</span></span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-top:1px solid oklch(0.94 0.004 95);">
             <span style="font-size:12.5px; color:oklch(0.5 0.01 95);">Coding (SWE-bench Verified)</span>
-            <span style="font-size:13px; font-weight:700; font-family:'JetBrains Mono',monospace;">{{ detail.coding }}</span>
+            <span style="text-align:right;"><span style="font-size:13px; font-weight:700; font-family:'JetBrains Mono',monospace;">{{ detail.coding }}</span><span style="display:block; font-size:10.5px; color:oklch(0.6 0.01 95); font-weight:500;">{{ detail.codingVariant }}</span></span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-top:1px solid oklch(0.94 0.004 95);">
-            <span style="font-size:12.5px; color:oklch(0.5 0.01 95);">Reasoning (MATH/GPQA)</span>
-            <span style="font-size:13px; font-weight:700; font-family:'JetBrains Mono',monospace;">{{ detail.reasoning }}</span>
+            <span style="font-size:12.5px; color:oklch(0.5 0.01 95);">{{ detail.reasoningLabel }}</span>
+            <span style="text-align:right;"><span style="font-size:13px; font-weight:700; font-family:'JetBrains Mono',monospace;">{{ detail.reasoning }}</span><span style="display:block; font-size:10.5px; color:oklch(0.6 0.01 95); font-weight:500;">{{ detail.reasoningVariant }}</span></span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-top:1px solid oklch(0.94 0.004 95);">
-            <span style="font-size:12.5px; color:oklch(0.5 0.01 95);">Vision &amp; Multimodal</span>
-            <span style="font-size:13px; font-weight:700; font-family:'JetBrains Mono',monospace;">{{ detail.vision }}</span>
+            <span style="font-size:12.5px; color:oklch(0.5 0.01 95);">{{ detail.visionLabel }}</span>
+            <span style="text-align:right;"><span style="font-size:13px; font-weight:700; font-family:'JetBrains Mono',monospace;">{{ detail.vision }}</span><span style="display:block; font-size:10.5px; color:oklch(0.6 0.01 95); font-weight:500;">{{ detail.visionVariant }}</span></span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-top:1px solid oklch(0.94 0.004 95);">
             <span style="font-size:12.5px; color:oklch(0.5 0.01 95);">Long-context &amp; agentic</span>
-            <span style="font-size:13px; font-weight:700; font-family:'JetBrains Mono',monospace;">{{ detail.longctx }}</span>
+            <span style="text-align:right;"><span style="font-size:13px; font-weight:700; font-family:'JetBrains Mono',monospace;">{{ detail.longctx }}</span><span style="display:block; font-size:10.5px; color:oklch(0.6 0.01 95); font-weight:500;">{{ detail.longctxVariant }}</span></span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-top:1px solid oklch(0.94 0.004 95);">
             <span style="font-size:12.5px; color:oklch(0.5 0.01 95);">Context Window</span>
@@ -211,7 +218,7 @@
   </div>
 
   <div style="padding:0 40px 32px; font-size:11.5px; color:oklch(0.6 0.01 95); max-width:640px; line-height:1.5;">
-    Curated snapshot compiled from public leaderboard reporting (Arena, SWE-bench Verified, provider disclosures). Scores are directional, not exact — labs use different harnesses and self-reported numbers can shift week to week. Live API refresh is the next milestone for this dashboard.
+    Live data refreshes daily from public sources: the OpenRouter model list (models, prices, context), LMArena (overall and vision Elo), SWE-bench Verified (coding) and the Artificial Analysis Intelligence Index (reasoning). &mdash; means no source has published that score yet. Offline, the page shows a curated snapshot instead. Scores are directional, not exact.
   </div>
 </div>
 
@@ -249,17 +256,33 @@ async function fetchModelsFromApi(url) {
   if (!res.ok) throw new Error('Benchmark API returned ' + res.status);
   const data = await res.json();
   if (!Array.isArray(data) || !data.length) throw new Error('Benchmark API returned no models');
-  return data;
+  // Present only when the backend serves fetched (not snapshot) data.
+  return { models: data, refreshedAt: res.headers.get('X-Data-Refreshed-At') };
 }
 
+// A score is shown only when a source published it; null/undefined/NaN mean "no data".
+const has = v => typeof v === 'number' && !isNaN(v);
+
+// "12 Dec 09:00" in local time, or null if the header is missing or unparsable.
+function formatRefreshed(iso) {
+  const t = iso ? new Date(iso) : null;
+  if (!t || isNaN(t.getTime())) return null;
+  const pad = n => String(n).padStart(2, '0');
+  return t.getDate() + ' ' + t.toLocaleString('en-GB', { month: 'short' }) + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes());
+}
+
+// unit/fmt describe the bundled snapshot; fetchedUnit/fetchedFmt (when set) describe
+// what the backend's daily refresh fills that field with.
 const TABS = [
-  { key:'overall',   label:'Overall',                 metric:'overall',   fmt:v=>String(v),        unit:'Arena Elo (crowd-sourced pairwise votes)' },
+  { key:'overall',   label:'Overall',                 metric:'overall',   fmt:v=>String(Math.round(v)), unit:'Arena Elo (crowd-sourced pairwise votes)' },
   { key:'coding',    label:'Coding',                   metric:'coding',    fmt:v=>v.toFixed(1)+'%', unit:'SWE-bench Verified, resolve rate' },
-  { key:'reasoning', label:'Reasoning',                metric:'reasoning', fmt:v=>v.toFixed(1)+'%', unit:'MATH / GPQA logic composite, resolve rate' },
-  { key:'vision',    label:'Vision & Multimodal',      metric:'vision',    fmt:v=>v.toFixed(1)+'%', unit:'MMMU / VQAv2 composite benchmark score' },
+  { key:'reasoning', label:'Reasoning',                metric:'reasoning', fmt:v=>v.toFixed(1)+'%', unit:'MATH / GPQA logic composite, resolve rate',
+    fetchedFmt:v=>v.toFixed(0), fetchedUnit:'Artificial Analysis Intelligence Index' },
+  { key:'vision',    label:'Vision & Multimodal',      metric:'vision',    fmt:v=>v.toFixed(1)+'%', unit:'MMMU / VQAv2 composite benchmark score',
+    fetchedFmt:v=>String(Math.round(v)), fetchedUnit:'LMArena vision Elo' },
   { key:'longctx',   label:'Long-Context & Agentic',   metric:'longctx',   fmt:v=>v.toFixed(0),     unit:'Composite score, 0\u2013100' },
   { key:'context',   label:'Context Window',           metric:'context',   fmt:v=>v>=1000000 ? (v/1000000).toFixed(1).replace(/\.0$/, '') + 'M tok' : (v/1000).toFixed(0) + 'K tok', unit:'Maximum supported input token context length' },
-  { key:'costspeed', label:'Cost & Speed',             metric:null,        fmt:null,                unit:'$ blended in+out, tokens/sec' }
+  { key:'costspeed', label:'Cost & Speed',             metric:null,        fmt:null,                unit:'$ blended 3:1 in:out, tokens/sec' }
 ];
 
 class Component extends DCLogic {
@@ -268,6 +291,7 @@ class Component extends DCLogic {
     hoveredId: null,
     models: MODELS,
     dataSource: 'snapshot', // 'snapshot' | 'loading' | 'live' | 'error'
+    fetched: false,         // true when rows come from the backend's refresh (header present)
     lastUpdated: 'Jul 3, 2026'
   };
 
@@ -275,11 +299,17 @@ class Component extends DCLogic {
     if (!BENCHMARK_API_URL) return; // no endpoint configured yet — keep the snapshot
     this.setState({ dataSource: 'loading' });
     fetchModelsFromApi(BENCHMARK_API_URL)
-      .then(models => this.setState({
-        models,
-        dataSource: 'live',
-        lastUpdated: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-      }))
+      .then(({ models, refreshedAt }) => {
+        const refreshed = formatRefreshed(refreshedAt);
+        this.setState({
+          models,
+          dataSource: 'live',
+          fetched: !!refreshed,
+          lastUpdated: refreshed
+            ? 'updated ' + refreshed
+            : new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        });
+      })
       .catch(err => {
         console.warn('Falling back to snapshot data:', err);
         this.setState({ models: MODELS, dataSource: 'error' });
@@ -289,7 +319,13 @@ class Component extends DCLogic {
   renderVals() {
     const MODELS = this.state.models;
     const activeTab = this.state.activeTab;
-    const tabDef = TABS.find(t => t.key === activeTab);
+    const fetched = this.state.fetched;
+    const rawTab = TABS.find(t => t.key === activeTab);
+    const tabDef = {
+      ...rawTab,
+      fmt: (fetched && rawTab.fetchedFmt) || rawTab.fmt,
+      unit: (fetched && rawTab.fetchedUnit) || rawTab.unit
+    };
     const isCostSpeed = activeTab === 'costspeed';
     const isSingleMetric = !isCostSpeed;
 
@@ -308,6 +344,7 @@ class Component extends DCLogic {
       return {
         rank: rank + 1,
         name: m.name,
+        preview: !!m.preview,
         lab: m.lab,
         color: colorFor(m.hue),
         valueLabel: fmt(value),
@@ -322,22 +359,28 @@ class Component extends DCLogic {
 
     if (isSingleMetric) {
       const metric = tabDef.metric;
-      const sorted = [...MODELS].sort((a, b) => b[metric] - a[metric]);
-      const max = sorted[0][metric];
+      const sorted = MODELS.filter(m => has(m[metric])).sort((a, b) => b[metric] - a[metric]);
+      const max = sorted.length ? sorted[0][metric] : 1;
       mainRows = sorted.map((m, i) => makeRow(m, m[metric], max, i, tabDef.fmt, true));
     } else {
-      const sortedCost = [...MODELS].sort((a, b) => a.cost - b.cost);
-      const maxCost = Math.max(...MODELS.map(m => m.cost));
+      const sortedCost = MODELS.filter(m => has(m.cost)).sort((a, b) => a.cost - b.cost);
+      const maxCost = Math.max(...sortedCost.map(m => m.cost));
       costRows = sortedCost.map((m, i) => makeRow(m, m.cost, maxCost, i, v => '$' + v.toFixed(2), false));
 
-      const sortedSpeed = [...MODELS].sort((a, b) => b.speed - a.speed);
-      const maxSpeed = Math.max(...MODELS.map(m => m.speed));
+      const sortedSpeed = MODELS.filter(m => has(m.speed)).sort((a, b) => b.speed - a.speed);
+      const maxSpeed = Math.max(...sortedSpeed.map(m => m.speed));
       speedRows = sortedSpeed.map((m, i) => makeRow(m, m.speed, maxSpeed, i, v => v.toFixed(0), false));
     }
 
     const hovered = MODELS.find(m => m.id === this.state.hoveredId);
-    const fallback = isSingleMetric && mainRows.length ? MODELS.find(m => m.id === [...MODELS].sort((a,b)=>b[tabDef.metric]-a[tabDef.metric])[0].id) : MODELS[1];
+    const leaders = isSingleMetric ? MODELS.filter(m => has(m[tabDef.metric])).sort((a, b) => b[tabDef.metric] - a[tabDef.metric]) : [];
+    const fallback = isSingleMetric ? leaders[0] : MODELS[1];
     const d = hovered || fallback || MODELS[0];
+    const variantOf = field => (d.variants && d.variants[field]) ? 'via ' + d.variants[field] : '';
+    const reasoningTab = TABS.find(t => t.key === 'reasoning');
+    const visionTab = TABS.find(t => t.key === 'vision');
+    const reasoningFmt = (fetched && reasoningTab.fetchedFmt) || reasoningTab.fmt;
+    const visionFmt = (fetched && visionTab.fetchedFmt) || visionTab.fmt;
 
     const labsSeen = {};
     const labs = [];
@@ -350,6 +393,9 @@ class Component extends DCLogic {
 
     return {
       lastUpdated: this.state.lastUpdated,
+      mainEmpty: isSingleMetric && mainRows.length === 0,
+      costEmpty: isCostSpeed && costRows.length === 0,
+      speedEmpty: isCostSpeed && speedRows.length === 0,
       dataSourceLabel: this.state.dataSource === 'live' ? 'Live'
         : this.state.dataSource === 'loading' ? 'Loading\u2026'
         : this.state.dataSource === 'error' ? 'Snapshot (API unreachable)'
@@ -364,16 +410,24 @@ class Component extends DCLogic {
       speedRows,
       labs,
       detail: {
-        tagline: hovered ? 'Now viewing' : 'Category leader',
+        tagline: hovered ? 'Now viewing' : (fallback ? 'Category leader' : 'Model'),
         name: d.name,
+        preview: !!d.preview,
+        reasoningLabel: fetched ? 'Reasoning (AA Intelligence Index)' : 'Reasoning (MATH/GPQA)',
+        visionLabel: fetched ? 'Vision (LMArena Elo)' : 'Vision & Multimodal',
         lab: d.lab,
         released: d.released,
         color: colorFor(d.hue),
-        overall: d.overall,
-        coding: (typeof d.coding === 'number' && !isNaN(d.coding)) ? d.coding.toFixed(1) + '%' : '—',
-        reasoning: (typeof d.reasoning === 'number' && !isNaN(d.reasoning)) ? d.reasoning.toFixed(1) + '%' : '—',
-        vision: (typeof d.vision === 'number' && !isNaN(d.vision)) ? d.vision.toFixed(1) + '%' : '—',
-        longctx: d.longctx,
+        overall: has(d.overall) ? String(Math.round(d.overall)) : '—',
+        coding: has(d.coding) ? d.coding.toFixed(1) + '%' : '—',
+        reasoning: has(d.reasoning) ? reasoningFmt(d.reasoning) : '—',
+        vision: has(d.vision) ? visionFmt(d.vision) : '—',
+        longctx: has(d.longctx) ? d.longctx.toFixed(0) : '—',
+        overallVariant: variantOf('overall'),
+        codingVariant: variantOf('coding'),
+        reasoningVariant: variantOf('reasoning'),
+        visionVariant: variantOf('vision'),
+        longctxVariant: variantOf('longctx'),
         context: (typeof d.context === 'number' && !isNaN(d.context)) ? (d.context >= 1000000 ? (d.context/1000000).toFixed(1).replace(/\.0$/, '') + 'M tok' : (d.context/1000).toFixed(0) + 'K tok') : '—',
         cost: (typeof d.cost === 'number' && !isNaN(d.cost)) ? '$' + d.cost.toFixed(2) : '—',
         speed: (typeof d.speed === 'number' && !isNaN(d.speed)) ? d.speed.toFixed(0) + ' tok/s' : '—'
