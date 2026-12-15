@@ -1,0 +1,437 @@
+{
+  "features": [
+    {
+      "feature_idx": 0,
+      "name": "model_name",
+      "type": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 1,
+      "name": "organization",
+      "type": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 2,
+      "name": "license",
+      "type": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 3,
+      "name": "rating",
+      "type": {
+        "dtype": "float64",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 4,
+      "name": "rating_lower",
+      "type": {
+        "dtype": "float64",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 5,
+      "name": "rating_upper",
+      "type": {
+        "dtype": "float64",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 6,
+      "name": "variance",
+      "type": {
+        "dtype": "float64",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 7,
+      "name": "vote_count",
+      "type": {
+        "dtype": "float64",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 8,
+      "name": "rank",
+      "type": {
+        "dtype": "int64",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 9,
+      "name": "category",
+      "type": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    },
+    {
+      "feature_idx": 10,
+      "name": "leaderboard_publish_date",
+      "type": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "row_idx": 9115,
+      "row": {
+        "model_name": "Gemini 4 Argon (High)",
+        "organization": "google",
+        "license": "Proprietary",
+        "rating": 1537.229662485744,
+        "rating_lower": 1521.102383619816,
+        "rating_upper": 1553.3569413516725,
+        "variance": 67.70582108502562,
+        "vote_count": 1486.0,
+        "rank": 1,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9116,
+      "row": {
+        "model_name": "Claude Fable 5.1 (Max)",
+        "organization": "anthropic",
+        "license": "Proprietary",
+        "rating": 1530.2496131399116,
+        "rating_lower": 1512.5164467352643,
+        "rating_upper": 1547.9827795445594,
+        "variance": 81.86087770637664,
+        "vote_count": 1124.0,
+        "rank": 2,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9117,
+      "row": {
+        "model_name": "Gemini 4 Neon (High)",
+        "organization": "google",
+        "license": "Proprietary",
+        "rating": 1530.1972734819315,
+        "rating_lower": 1490.2731091283244,
+        "rating_upper": 1570.121437835539,
+        "variance": 414.9306223841868,
+        "vote_count": 216.0,
+        "rank": 3,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9118,
+      "row": {
+        "model_name": "Claude Opus 5 (High)",
+        "organization": "anthropic",
+        "license": "Proprietary",
+        "rating": 1520.8337604641729,
+        "rating_lower": 1509.9473867757952,
+        "rating_upper": 1531.7201341525501,
+        "variance": 30.851074452383934,
+        "vote_count": 3486.0,
+        "rank": 4,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9119,
+      "row": {
+        "model_name": "Claude Fable 5 (High)",
+        "organization": "anthropic",
+        "license": "Proprietary",
+        "rating": 1520.4289113051045,
+        "rating_lower": 1507.759073810505,
+        "rating_upper": 1533.098748799704,
+        "variance": 41.78745357748124,
+        "vote_count": 2233.0,
+        "rank": 5,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9120,
+      "row": {
+        "model_name": "Claude Opus 5.5 (High)",
+        "organization": "anthropic",
+        "license": "Proprietary",
+        "rating": 1518.4632638794728,
+        "rating_lower": 1498.713684012393,
+        "rating_upper": 1538.2128437465526,
+        "variance": 101.5358808026182,
+        "vote_count": 936.0,
+        "rank": 6,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9121,
+      "row": {
+        "model_name": "Gemini 3.8 Flash (High)",
+        "organization": "google",
+        "license": "Proprietary",
+        "rating": 1518.180388766787,
+        "rating_lower": 1507.5260187862527,
+        "rating_upper": 1528.8347587473213,
+        "variance": 29.55012795414927,
+        "vote_count": 3832.0,
+        "rank": 7,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9122,
+      "row": {
+        "model_name": "Claude Opus 4.6 (High)",
+        "organization": "anthropic",
+        "license": "Proprietary",
+        "rating": 1516.2246564654965,
+        "rating_lower": 1506.739174574031,
+        "rating_upper": 1525.710138356962,
+        "variance": 23.421926646362262,
+        "vote_count": 4304.0,
+        "rank": 8,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9123,
+      "row": {
+        "model_name": "Claude Opus 5 (Max)",
+        "organization": "anthropic",
+        "license": "Proprietary",
+        "rating": 1514.876337858088,
+        "rating_lower": 1500.17698620912,
+        "rating_upper": 1529.5756895070554,
+        "variance": 56.247105327804654,
+        "vote_count": 1687.0,
+        "rank": 9,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9124,
+      "row": {
+        "model_name": "Claude Fable 5.2 (Max)",
+        "organization": "anthropic",
+        "license": "Proprietary",
+        "rating": 1508.9069201358075,
+        "rating_lower": 1475.3245241726759,
+        "rating_upper": 1542.489316098939,
+        "variance": 293.5804784758251,
+        "vote_count": 286.0,
+        "rank": 10,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9125,
+      "row": {
+        "model_name": "GLM-5.3-Flash",
+        "organization": "zai",
+        "license": "MIT",
+        "rating": 1507.7028644977945,
+        "rating_lower": 1495.7982820692737,
+        "rating_upper": 1519.6074469263158,
+        "variance": 36.89199583085565,
+        "vote_count": 2837.0,
+        "rank": 11,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9126,
+      "row": {
+        "model_name": "Gemini 4 Hydrogen (High)",
+        "organization": "google",
+        "license": "Proprietary",
+        "rating": 1506.7253849038557,
+        "rating_lower": 1469.161117933107,
+        "rating_upper": 1544.2896518746047,
+        "variance": 367.32767912236005,
+        "vote_count": 246.0,
+        "rank": 12,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9127,
+      "row": {
+        "model_name": "Muse Wonder (Max)",
+        "organization": "meta",
+        "license": "Proprietary",
+        "rating": 1503.5530291592213,
+        "rating_lower": 1483.4946783499895,
+        "rating_upper": 1523.611379968453,
+        "variance": 104.73558509043495,
+        "vote_count": 866.0,
+        "rank": 13,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9128,
+      "row": {
+        "model_name": "GPT-6.2 Astra (Max)",
+        "organization": "openai",
+        "license": "Proprietary",
+        "rating": 1503.5523253163774,
+        "rating_lower": 1466.8396851552352,
+        "rating_upper": 1540.2649654775196,
+        "variance": 350.8609646785114,
+        "vote_count": 230.0,
+        "rank": 14,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9129,
+      "row": {
+        "model_name": "Claude Opus 4.7 (High)",
+        "organization": "anthropic",
+        "license": "Proprietary",
+        "rating": 1503.538144083649,
+        "rating_lower": 1492.801519782498,
+        "rating_upper": 1514.2747683847997,
+        "variance": 30.008157516376965,
+        "vote_count": 3234.0,
+        "rank": 15,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9130,
+      "row": {
+        "model_name": "Claude Opus 4.6",
+        "organization": "anthropic",
+        "license": "Proprietary",
+        "rating": 1503.177515477057,
+        "rating_lower": 1494.0406369325328,
+        "rating_upper": 1512.314394021581,
+        "variance": 21.731991265312764,
+        "vote_count": 4786.0,
+        "rank": 16,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9131,
+      "row": {
+        "model_name": "GLM-5.3 (Max)",
+        "organization": "zai",
+        "license": "MIT",
+        "rating": 1502.6229568763029,
+        "rating_lower": 1487.2412969827956,
+        "rating_upper": 1518.0046167698106,
+        "variance": 61.59000320529004,
+        "vote_count": 1517.0,
+        "rank": 17,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9132,
+      "row": {
+        "model_name": "Qwen3.8-Max",
+        "organization": "alibaba",
+        "license": "Proprietary",
+        "rating": 1501.669671060573,
+        "rating_lower": 1488.0999493854001,
+        "rating_upper": 1515.2393927357452,
+        "variance": 47.934223672968905,
+        "vote_count": 2047.0,
+        "rank": 18,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9175,
+      "row": {
+        "model_name": "Kimi K2.5 (Thinking)",
+        "organization": "moonshot",
+        "license": "Modified MIT",
+        "rating": 1469.4533584526189,
+        "rating_lower": 1460.0883219313105,
+        "rating_upper": 1478.8183949739278,
+        "variance": 22.830886165687815,
+        "vote_count": 4115.0,
+        "rank": 61,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    },
+    {
+      "row_idx": 9207,
+      "row": {
+        "model_name": "Claude Opus 4.1 (Thinking 16K, 20250805)",
+        "organization": "anthropic",
+        "license": "Proprietary",
+        "rating": 1443.5752830368074,
+        "rating_lower": 1433.0483328463029,
+        "rating_upper": 1454.1022332273114,
+        "variance": 28.847551278275542,
+        "vote_count": 3036.0,
+        "rank": 93,
+        "category": "math",
+        "leaderboard_publish_date": "2026-11-22"
+      },
+      "truncated_cells": []
+    }
+  ],
+  "num_rows_total": 20,
+  "num_rows_per_page": 100,
+  "partial": false
+}

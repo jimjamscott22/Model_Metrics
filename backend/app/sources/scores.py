@@ -9,7 +9,6 @@ from typing import Any
 import httpx
 
 from app.sources import SourceError, get_json
-from app.sources.catalogue import CATALOGUE_URL, catalogue_models, display_name
 
 ARENA_URL = "https://datasets-server.huggingface.co/filter"
 ARENA_DATASET = "lmarena-ai/leaderboard-dataset"
@@ -31,14 +30,14 @@ def _number(value: Any) -> float | None:
     return float(value)
 
 
-async def _fetch_arena(client: httpx.AsyncClient, config: str) -> list[ScoreEntry]:
-    """LMArena leaderboard (HF dataset, 'latest' split), the 'overall' category of one board."""
+async def _fetch_arena(client: httpx.AsyncClient, config: str, category: str = "overall") -> list[ScoreEntry]:
+    """LMArena leaderboard (HF dataset, 'latest' split), one category of a board."""
     entries: list[ScoreEntry] = []
     offset = 0
     for _ in range(ARENA_MAX_PAGES):
         payload = await get_json(client, ARENA_URL, params={
             "dataset": ARENA_DATASET, "config": config, "split": "latest",
-            "where": "\"category\"='overall'", "offset": offset, "length": ARENA_PAGE,
+            "where": f"\"category\"='{category}'", "offset": offset, "length": ARENA_PAGE,
         })
         if not isinstance(payload, dict) or not isinstance(payload.get("rows"), list):
             raise SourceError(f"arena/{config}: payload has no 'rows' list")
@@ -91,18 +90,8 @@ async def fetch_swebench_verified(client: httpx.AsyncClient) -> list[ScoreEntry]
     return entries
 
 
-async def fetch_intelligence_index(client: httpx.AsyncClient) -> list[ScoreEntry]:
-    """Artificial Analysis Intelligence Index, as embedded in OpenRouter's model list."""
-    entries = []
-    for m in catalogue_models(await get_json(client, CATALOGUE_URL)):
-        aa = (m.get("benchmarks") or {}).get("artificial_analysis") if isinstance(m.get("benchmarks"), dict) else None
-        value = _number(aa.get("intelligence_index")) if isinstance(aa, dict) else None
-        name = display_name(m)
-        if value is not None and name:
-            entries.append(ScoreEntry(name, value))
-    if not entries:
-        raise SourceError("intelligence index: zero usable entries")
-    return entries
+async def fetch_arena_math(client: httpx.AsyncClient) -> list[ScoreEntry]:
+    return await _fetch_arena(client, "text_style_control", "math")
 
 
 ScoreFetcher = Callable[[httpx.AsyncClient], Awaitable[list[ScoreEntry]]]
@@ -110,6 +99,6 @@ ScoreFetcher = Callable[[httpx.AsyncClient], Awaitable[list[ScoreEntry]]]
 SCORE_SOURCES: dict[str, ScoreFetcher] = {
     "overall": fetch_arena_overall,
     "coding": fetch_swebench_verified,
-    "reasoning": fetch_intelligence_index,
+    "reasoning": fetch_arena_math,
     "vision": fetch_arena_vision,
 }

@@ -11,9 +11,12 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 def route(request: httpx.Request) -> str:
     host = request.url.host
-    if host == "openrouter.ai":
+    if host == "models.dev" and request.url.path == "/api.json":
         return "catalogue"
     if host == "datasets-server.huggingface.co":
+        if request.url.params.get("config") == "text_style_control":
+            assert request.url.params["where"] == "\"category\"='math'"
+            return "arena-math"
         return "arena_vision" if request.url.params.get("config") == "vision" else "arena"
     if host == "raw.githubusercontent.com":
         return "swebench"

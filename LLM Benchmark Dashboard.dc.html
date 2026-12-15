@@ -218,7 +218,7 @@
   </div>
 
   <div style="padding:0 40px 32px; font-size:11.5px; color:oklch(0.6 0.01 95); max-width:640px; line-height:1.5;">
-    Live data refreshes daily from public sources: the OpenRouter model list (models, prices, context), LMArena (overall and vision Elo), SWE-bench Verified (coding) and the Artificial Analysis Intelligence Index (reasoning). &mdash; means no source has published that score yet. Offline, the page shows a curated snapshot instead. Scores are directional, not exact.
+    Live data refreshes daily from public sources: Models.dev (models, release dates, prices, context), LMArena (overall and vision Elo), SWE-bench Verified (coding) and Text Arena Math (reasoning). &mdash; means no source has published that score yet. Offline, the page shows a curated snapshot instead. Scores are directional, not exact.
   </div>
 </div>
 
@@ -277,7 +277,7 @@ const TABS = [
   { key:'overall',   label:'Overall',                 metric:'overall',   fmt:v=>String(Math.round(v)), unit:'Arena Elo (crowd-sourced pairwise votes)' },
   { key:'coding',    label:'Coding',                   metric:'coding',    fmt:v=>v.toFixed(1)+'%', unit:'SWE-bench Verified, resolve rate' },
   { key:'reasoning', label:'Reasoning',                metric:'reasoning', fmt:v=>v.toFixed(1)+'%', unit:'MATH / GPQA logic composite, resolve rate',
-    fetchedFmt:v=>v.toFixed(0), fetchedUnit:'Artificial Analysis Intelligence Index' },
+    fetchedFmt:v=>v.toFixed(0), fetchedUnit:'Text Arena Math rating' },
   { key:'vision',    label:'Vision & Multimodal',      metric:'vision',    fmt:v=>v.toFixed(1)+'%', unit:'MMMU / VQAv2 composite benchmark score',
     fetchedFmt:v=>String(Math.round(v)), fetchedUnit:'LMArena vision Elo' },
   { key:'longctx',   label:'Long-Context & Agentic',   metric:'longctx',   fmt:v=>v.toFixed(0),     unit:'Composite score, 0\u2013100' },
@@ -413,7 +413,7 @@ class Component extends DCLogic {
         tagline: hovered ? 'Now viewing' : (fallback ? 'Category leader' : 'Model'),
         name: d.name,
         preview: !!d.preview,
-        reasoningLabel: fetched ? 'Reasoning (AA Intelligence Index)' : 'Reasoning (MATH/GPQA)',
+        reasoningLabel: fetched ? 'Reasoning (Text Arena Math)' : 'Reasoning (MATH/GPQA)',
         visionLabel: fetched ? 'Vision (LMArena Elo)' : 'Vision & Multimodal',
         lab: d.lab,
         released: d.released,

@@ -58,14 +58,14 @@ See **[API Integration Guide](docs/API-Integration-Guide.md)** for the exact res
 
 ## Data & accuracy
 
-**Live data refreshes daily.** The backend tracks one flagship per lab: the newest model in the [OpenRouter](https://openrouter.ai/api/v1/models) catalogue that matches the lab's pattern in `backend/app/labs.toml`. Scores come from public sources, with no API keys:
+**Live data refreshes daily.** The backend tracks one flagship per lab: the newest model in the [Models.dev](https://models.dev/api.json) catalogue that matches the lab's pattern in `backend/app/labs.toml`. Scores come from public sources, with no API keys:
 
 | Field | Source |
 |---|---|
-| Models, release date, context, cost | OpenRouter model list (cost = input and output prices blended 3:1) |
+| Models, release date, context, cost | Models.dev (cost = input and output prices blended 3:1) |
 | Overall | LMArena text leaderboard (Elo), via its Hugging Face dataset |
 | Vision | LMArena vision leaderboard (Elo) |
-| Reasoning | Artificial Analysis Intelligence Index, as published in the OpenRouter list |
+| Reasoning | Text Arena Math rating from the style-controlled leaderboard |
 | Coding | SWE-bench Verified (currently has no results for the newest models) |
 | Long-context, speed | No keyless public source; shown as `—` |
 
@@ -73,7 +73,7 @@ No number is ever guessed or borrowed from another model: a score no source publ
 
 If a source fails, its fields keep their last fetched values for the same model; if the whole refresh fails, the last good result stays. Each good refresh is saved to `backend/data/latest.json` (gitignored) and loaded at startup. The bundled snapshot in `app/data.py` is only served before the first successful refresh.
 
-**Add a lab or fix a renamed model line** by editing `backend/app/labs.toml`: one `[[lab]]` entry per lab with its OpenRouter `vendor` slug and a `flagship` regex (`hue` is optional; labs without one get a free colour automatically). The change applies at the next refresh; restart the backend to apply it now. If a pattern stops matching, the lab keeps its last row and a warning naming the lab and pattern appears in the server log.
+**Add a lab or fix a renamed model line** by editing `backend/app/labs.toml`: one `[[lab]]` entry per lab with its Models.dev provider key in `vendor` and a `flagship` regex (`hue` is optional; labs without one get a free colour automatically). The change applies at the next refresh; restart the backend to apply it now. If a pattern stops matching, the lab keeps its last row and a warning naming the lab and pattern appears in the server log.
 
 Environment variables:
 

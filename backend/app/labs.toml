@@ -1,8 +1,8 @@
 # Tracked labs: one row per lab on the dashboard.
 #
-# vendor   OpenRouter author slug (the part of the model id before "/"). Only that vendor's
+# vendor   Models.dev provider key. Only that provider's
 #          models are considered, so third-party fine-tunes never match.
-# flagship Regex matched against the catalogue name with its "Vendor: " prefix removed.
+# flagship Regex matched against the catalogue display name.
 #          The newest matching model becomes the lab's row. Previews are allowed.
 # exclude  Optional regexes; a name matching any of them is skipped.
 # hue      Optional OKLCH hue (0-360). Labs without one get a free hue automatically.
@@ -27,23 +27,25 @@ flagship = '^GPT-\d+(\.\d+)? Astra( Preview)?$'
 [[lab]]
 name = "Google"
 vendor = "google"
+# Keep the owner-selected Argon line while Models.dev marks it deprecated.
+allow_deprecated = true
 hue = 220
 open = false
 flagship = '^Gemini \d+(\.\d+)? Argon( Preview)?$'
 
 [[lab]]
 name = "xAI"
-vendor = "x-ai"
+vendor = "xai"
 hue = 0
 open = false
 flagship = '^Grok \d+(\.\d+)?( Preview)?$'
 
 [[lab]]
 name = "Meta"
-vendor = "meta-llama"
+vendor = "meta"
 hue = 255
 open = true
-flagship = '^Llama \d+(\.\d+)? (Maverick|Behemoth)( Preview)?$'
+flagship = '^(?:Muse Wonder|Llama \d+(\.\d+)? (Maverick|Behemoth))( Preview)?$'
 
 [[lab]]
 name = "DeepSeek"
@@ -54,14 +56,14 @@ flagship = '^DeepSeek V\d+(\.\d+)? Pro( \d{4})?( Preview)?$'
 
 [[lab]]
 name = "Alibaba"
-vendor = "qwen"
+vendor = "alibaba"
 hue = 290
 open = true
 flagship = '^Qwen ?\d+(\.\d+)? Max( \(\d{4}\))?( Preview)?$'
 
 [[lab]]
 name = "Zhipu"
-vendor = "z-ai"
+vendor = "zai"
 hue = 95
 open = true
 flagship = '^GLM[- ]?\d+(\.\d+)?( Preview)?$'
@@ -71,11 +73,11 @@ name = "MiniMax"
 vendor = "minimax"
 hue = 325
 open = true
-flagship = '^MiniMax M\d+(\.\d+)?( Preview)?$'
+flagship = '^MiniMax[- ]M\d+(\.\d+)?( Preview)?$'
 
 [[lab]]
 name = "Mistral AI"
-vendor = "mistralai"
+vendor = "mistral"
 hue = 60
 open = true
 flagship = '^Mistral Large \d+( \d{4})?( Preview)?$'

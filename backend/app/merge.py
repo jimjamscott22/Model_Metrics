@@ -69,7 +69,7 @@ def build_model(
         id=slugify(entry.name),
         name=entry.name,
         lab=lab.name,
-        open=lab.open,
+        open=lab.open if entry.open_weights is None else entry.open_weights,
         hue=hue,
         released=f"{_MONTHS[entry.released_at.month - 1]} {entry.released_at.year}",
         released_at=entry.released_at,

@@ -1,5 +1,6 @@
 import asyncio
 import dataclasses
+import json
 import logging
 import re
 
@@ -66,7 +67,9 @@ def test_refresh_happy_path_writes_file(tmp_path):
     assert fable.id == "claude-fable-5-2"
     assert fable.overall == pytest.approx(1477, abs=1)
     assert fable.variants["overall"] == "Claude Fable 5.2 (Max)"
-    assert fable.reasoning == 65
+    assert fable.reasoning == pytest.approx(1508.9)
+    assert by_lab(state)["Google"].name == "Gemini 4 Argon"
+    assert by_lab(state)["Meta"].open is False
     assert fable.coding is None  # SWE-bench has no entry for it
     assert fable.cost == 16.0
 
@@ -76,6 +79,26 @@ def test_refresh_happy_path_writes_file(tmp_path):
     assert loaded.refreshed_at == state.refreshed_at
     assert loaded.sources == state.sources
     assert not list(path.parent.glob("*.tmp"))
+
+
+def test_load_state_removes_legacy_reasoning_only(tmp_path):
+    path = tmp_path / "latest.json"
+    do_refresh(snapshot_state(), path)
+    persisted = json.loads(path.read_text())
+    persisted["version"] = 1
+    legacy = next(model for model in persisted["models"] if model["lab"] == "Anthropic")
+    legacy["reasoning"] = 65
+    expected_variants = {key: value for key, value in legacy["variants"].items() if key != "reasoning"}
+    legacy["variants"]["reasoning"] = "Old variant"
+    path.write_text(json.dumps(persisted))
+
+    loaded = load_state(path)
+    fable = by_lab(loaded)["Anthropic"]
+    assert fable.reasoning is None
+    assert fable.variants == expected_variants
+    assert fable.overall == legacy["overall"]
+    assert "reasoning" not in loaded.sources
+    assert loaded.sources["overall"].ok
 
 
 def test_refresh_catalogue_failure_keeps_state(tmp_path, fetched):

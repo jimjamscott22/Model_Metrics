@@ -33,7 +33,7 @@ from app.sources.scores import SCORE_SOURCES, ScoreEntry
 log = logging.getLogger(__name__)
 
 DEFAULT_DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "latest.json"
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 @dataclass
@@ -58,7 +58,7 @@ class _PersistedSource(BaseModel):
 
 
 class _Persisted(BaseModel):
-    version: Literal[1]
+    version: Literal[1, 2]
     refreshed_at: datetime
     models: list[BenchmarkModel] = Field(min_length=1)
     sources: dict[str, _PersistedSource]
@@ -86,10 +86,22 @@ def load_state(path: Path) -> RefreshState:
     except (OSError, ValidationError, ValueError) as exc:
         log.warning("Ignoring unreadable or outdated %s (%s); serving the bundled snapshot", path, exc.__class__.__name__)
         return snapshot_state()
+    models = persisted.models
+    sources = {k: SourceStatus(**v.model_dump()) for k, v in persisted.sources.items()}
+    if persisted.version == 1:
+        # The old reasoning index uses a different scale from Arena Math.
+        sources.pop("reasoning", None)
+        models = [
+            model.model_copy(update={
+                "reasoning": None,
+                "variants": {key: value for key, value in model.variants.items() if key != "reasoning"},
+            })
+            for model in models
+        ]
     return RefreshState(
-        models=persisted.models,
+        models=models,
         refreshed_at=persisted.refreshed_at,
-        sources={k: SourceStatus(**v.model_dump()) for k, v in persisted.sources.items()},
+        sources=sources,
         from_snapshot=False,
     )
 
@@ -149,7 +161,7 @@ async def refresh(state: RefreshState, client: httpx.AsyncClient, labs: list[Lab
             if old is not None:
                 log.warning("No catalogue model matches lab %s (pattern %r); keeping its previous row %s",
                             lab.name, lab.flagship.pattern, old.name)
-                models.append(old.model_copy(update={"hue": hues[lab.name], "open": lab.open}))
+                models.append(old.model_copy(update={"hue": hues[lab.name]}))
             else:
                 log.warning("No catalogue model matches lab %s (pattern %r); lab omitted", lab.name, lab.flagship.pattern)
             continue

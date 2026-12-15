@@ -17,7 +17,7 @@ class BenchmarkModel(BaseModel):
     overall: float | None = Field(None, description="Overall score (Arena Elo)")
     coding: float | None = Field(None, description="SWE-bench Verified resolve rate, %")
     longctx: float | None = Field(None, description="Long-context & agentic composite, 0-100")
-    reasoning: float | None = Field(None, description="Reasoning: Artificial Analysis Intelligence Index when fetched; MATH/GPQA composite % in the snapshot")
+    reasoning: float | None = Field(None, description="Reasoning: Text Arena Math rating when fetched; MATH/GPQA composite % in the snapshot")
     vision: float | None = Field(None, description="Vision: LMArena vision Elo when fetched; MMMU/VQAv2 composite % in the snapshot")
     context: int | None = Field(None, description="Maximum supported context window size, in tokens")
     cost: float | None = Field(None, description="Blended cost, $ per 1M tokens (3:1 input:output)")

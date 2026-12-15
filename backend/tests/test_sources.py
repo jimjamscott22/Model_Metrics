@@ -29,15 +29,17 @@ def test_fetch_catalogue_parses_fixture():
     assert fable.context == 1_000_000
 
 
-def test_fetch_catalogue_skips_serving_variants():
+def test_fetch_catalogue_reads_primary_provider():
     entries = run(fetch_catalogue, make_client())
-    assert sum(e.name == "Claude Fable 5.2" for e in entries) == 1
+    assert sum(e.lab == "anthropic" and e.name == "Claude Fable 5.2" for e in entries) == 1
+    meta = next(e for e in entries if e.lab == "meta" and e.name == "Muse Wonder")
+    assert meta.open_weights is False
 
 
 @pytest.mark.parametrize(
     "response",
     [
-        httpx.Response(200, json={"data": []}),
+        httpx.Response(200, json={"anthropic": {"models": {}}}),
         httpx.Response(200, json=[]),
         httpx.Response(200, content=b"{not json"),
         httpx.Response(503, text="down"),
@@ -48,14 +50,24 @@ def test_catalogue_bad_payload_raises(response):  # Review Focus 2
         run(fetch_catalogue, make_client({"catalogue": response}))
 
 
+def test_catalogue_requires_an_exact_release_day():
+    model = {"name": "X", "release_date": "2026-12"}
+    response = httpx.Response(200, json={"provider": {"models": {
+        "month": model,
+        "compact": {**model, "release_date": "20261201"},
+    }}})
+    with pytest.raises(SourceError):
+        run(fetch_catalogue, make_client({"catalogue": response}))
+
+
 def test_catalogue_network_error_raises():
     with pytest.raises(SourceError):
         run(fetch_catalogue, make_client({"catalogue": httpx.ConnectError("boom")}))
 
 
-@pytest.mark.parametrize(("field", "key"), [("overall", "arena"), ("vision", "arena_vision"), ("coding", "swebench"), ("reasoning", "catalogue")])
+@pytest.mark.parametrize(("field", "key"), [("overall", "arena"), ("vision", "arena_vision"), ("coding", "swebench"), ("reasoning", "arena-math")])
 def test_score_source_empty_payload_raises(field, key):  # Review Focus 2
-    empty = {"arena": {"rows": []}, "arena_vision": {"rows": []}, "swebench": {"leaderboards": []}, "catalogue": {"data": []}}[key]
+    empty = {"arena": {"rows": []}, "arena_vision": {"rows": []}, "swebench": {"leaderboards": []}, "arena-math": {"rows": []}}[key]
     with pytest.raises(SourceError):
         run(SCORE_SOURCES[field], make_client({key: httpx.Response(200, json=empty)}))
     with pytest.raises(SourceError):
@@ -77,7 +89,7 @@ def test_swebench_marks_standard_harness():
     assert by_name["claude-opus-4-5"].standard_harness is False
 
 
-def test_reasoning_reads_intelligence_index():
+def test_reasoning_reads_arena_math():
     entries = run(SCORE_SOURCES["reasoning"], make_client())
     by_name = {e.name: e.value for e in entries}
-    assert by_name["Claude Fable 5.2"] == 65
+    assert by_name["Claude Fable 5.2 (Max)"] == pytest.approx(1508.9, abs=0.1)

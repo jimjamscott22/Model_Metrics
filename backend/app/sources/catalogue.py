@@ -1,72 +1,73 @@
-"""OpenRouter's public model list: names, listing dates, context windows and prices."""
+"""Models.dev catalogue: release dates, context limits and base prices."""
 
-from __future__ import annotations
-
-import re
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
-from typing import Any
+from datetime import date
+from math import isfinite
 
 import httpx
 
 from app.sources import SourceError, get_json
 
-CATALOGUE_URL = "https://openrouter.ai/api/v1/models"
-
-_VENDOR_PREFIX = re.compile(r"^[^:]+:\s+")
+CATALOGUE_URL = "https://models.dev/api.json"
 
 
 @dataclass
 class CatalogueEntry:
     name: str
-    lab: str  # vendor slug from the model id, e.g. "anthropic"
+    lab: str  # Models.dev provider key
     released_at: date
     context: int | None
-    input_price: float | None  # $ per 1M tokens
-    output_price: float | None  # $ per 1M tokens
+    input_price: float | None  # USD per million tokens
+    output_price: float | None
+    open_weights: bool | None = None
+    deprecated: bool = False
 
 
-def catalogue_models(payload: Any) -> list[dict[str, Any]]:
-    """The base (non-serving-variant) model dicts of a catalogue payload."""
-    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
-        raise SourceError("catalogue: payload has no 'data' list")
-    return [
-        m for m in payload["data"]
-        if isinstance(m, dict) and isinstance(m.get("id"), str) and "/" in m["id"] and ":" not in m["id"]
-    ]
+def _price(value: object) -> float | None:
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and isfinite(value) and value >= 0:
+        return float(value)
+    return None
 
 
-def display_name(model: dict[str, Any]) -> str:
-    return _VENDOR_PREFIX.sub("", str(model.get("name", ""))).strip()
+def parse_catalogue(payload: object) -> list[CatalogueEntry]:
+    if not isinstance(payload, dict):
+        raise SourceError("catalogue: expected Models.dev provider mapping")
 
-
-def _per_million(value: Any) -> float | None:
-    try:
-        price = float(value)
-    except (TypeError, ValueError):
-        return None
-    return round(price * 1_000_000, 6) if price >= 0 else None
-
-
-def parse_catalogue(payload: Any) -> list[CatalogueEntry]:
     entries = []
-    for m in catalogue_models(payload):
-        name = display_name(m)
-        created = m.get("created")
-        if not name or not isinstance(created, (int, float)):
+    for provider, details in payload.items():
+        models = details.get("models") if isinstance(details, dict) else None
+        if not isinstance(models, dict):
             continue
-        pricing = m.get("pricing") or {}
-        context = m.get("context_length")
-        entries.append(
-            CatalogueEntry(
-                name=name,
-                lab=m["id"].split("/", 1)[0],
-                released_at=datetime.fromtimestamp(created, timezone.utc).date(),
-                context=context if isinstance(context, int) and context > 0 else None,
-                input_price=_per_million(pricing.get("prompt")),
-                output_price=_per_million(pricing.get("completion")),
-            )
-        )
+        for model in models.values():
+            if not isinstance(model, dict):
+                continue
+            name = model.get("name")
+            raw_date = model.get("release_date")
+            if not isinstance(name, str) or not name.strip() or not isinstance(raw_date, str):
+                continue
+            try:
+                released_at = date.fromisoformat(raw_date)
+            except ValueError:
+                continue
+            if released_at.isoformat() != raw_date:
+                continue
+
+            limit = model.get("limit")
+            context = limit.get("context") if isinstance(limit, dict) else None
+            prices = model.get("cost")
+            prices = prices if isinstance(prices, dict) else {}
+            open_weights = model.get("open_weights")
+            entries.append(CatalogueEntry(
+                name=name.strip(),
+                lab=provider,
+                released_at=released_at,
+                context=context if type(context) is int and context > 0 else None,
+                input_price=_price(prices.get("input")),
+                output_price=_price(prices.get("output")),
+                open_weights=open_weights if isinstance(open_weights, bool) else None,
+                deprecated=model.get("status") == "deprecated",
+            ))
+
     if not entries:
         raise SourceError("catalogue: zero usable entries")
     return entries

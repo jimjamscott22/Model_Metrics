@@ -56,7 +56,7 @@ have these fields:
 | `released` | string  | Release label shown in the detail panel             | `"May 2026"`         |
 | `overall`  | number \| null | Overall score (Arena Elo)                     | `1541`               |
 | `coding`   | number \| null | Coding score, SWE-bench Verified %            | `93.8`               |
-| `reasoning`| number \| null | Reasoning score: Artificial Analysis Intelligence Index when fetched; MATH/GPQA composite % in the snapshot | `65` |
+| `reasoning`| number \| null | Reasoning score: Text Arena Math rating when fetched; MATH/GPQA composite % in the snapshot | `65` |
 | `vision`   | number \| null | Vision score: LMArena vision Elo when fetched; MMMU/VQAv2 composite % in the snapshot | `1310` |
 | `longctx`  | number \| null | Long-context & agentic composite (0–100)      | `91`                 |
 | `context`  | number \| null | Maximum supported context window size in tokens | `1000000`          |

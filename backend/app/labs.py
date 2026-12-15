@@ -23,6 +23,7 @@ class LabConfig:
     flagship: re.Pattern[str]
     exclude: tuple[re.Pattern[str], ...]
     hue: int | None
+    allow_deprecated: bool = False
 
 
 def load_labs(path: Path = DEFAULT_LABS_PATH) -> list[LabConfig]:
@@ -36,6 +37,7 @@ def load_labs(path: Path = DEFAULT_LABS_PATH) -> list[LabConfig]:
             flagship=re.compile(entry["flagship"]),
             exclude=tuple(re.compile(p) for p in entry.get("exclude", [])),
             hue=entry.get("hue"),
+            allow_deprecated=entry.get("allow_deprecated", False),
         )
         for entry in raw.get("lab", [])
     ]

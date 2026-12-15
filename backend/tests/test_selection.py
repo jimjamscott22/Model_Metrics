@@ -63,6 +63,15 @@ def test_select_no_match_returns_none():
     assert select_flagship(lab(r"^Nope"), [entry("X Pro", date(2026, 1, 1))]) is None
 
 
+def test_deprecated_flagship_requires_lab_opt_in():
+    from dataclasses import replace
+
+    candidate = replace(entry("X Pro", date(2026, 12, 12)), deprecated=True)
+    config = lab(r"^X Pro$")
+    assert select_flagship(config, [candidate]) is None
+    assert select_flagship(replace(config, allow_deprecated=True), [candidate]) == (candidate, False)
+
+
 def test_seed_patterns_against_catalogue_fixture():
     import asyncio
 
@@ -81,10 +90,10 @@ def test_seed_patterns_against_catalogue_fixture():
         "OpenAI": "GPT-6.3 Astra",
         "Google": "Gemini 4 Argon",
         "xAI": "Grok 4.7",
-        "Meta": "Llama 4 Maverick",
-        "DeepSeek": "DeepSeek V4 Pro 0813",
+        "Meta": "Muse Wonder",
+        "DeepSeek": "DeepSeek V4 Pro",
         "Alibaba": "Qwen4 Max",
-        "Zhipu": "GLM 5.4",
-        "MiniMax": "MiniMax M4",
+        "Zhipu": "GLM-5.4",
+        "MiniMax": "MiniMax-M4",
         "Mistral AI": "Mistral Large 4",
     }

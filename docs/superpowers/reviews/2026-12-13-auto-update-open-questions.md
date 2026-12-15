@@ -10,6 +10,9 @@ under each one.
 
 ---
 
+The [Models.dev implementation summary](../../models-dev-catalogue-implementation-2026-12-14.md)
+records the subsequent catalogue and Reasoning source changes.
+
 ## Decisions to confirm
 
 ### 1. Anthropic's flagship line: Fable or Opus?

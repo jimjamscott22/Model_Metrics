@@ -15,6 +15,7 @@ def select_flagship(lab: LabConfig, entries: list[CatalogueEntry]) -> tuple[Cata
     matches = [
         e for e in entries
         if e.lab == lab.vendor
+        and (lab.allow_deprecated or not e.deprecated)
         and lab.flagship.search(e.name)
         and not any(p.search(e.name) for p in lab.exclude)
     ]
