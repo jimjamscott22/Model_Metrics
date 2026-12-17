@@ -23,15 +23,19 @@ log = logging.getLogger(__name__)
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DASHBOARD_PATH = REPO_ROOT / "LLM Benchmark Dashboard (standalone).html"
 REFRESH_INTERVAL_SECONDS = 24 * 3600
+# On a first run there is no saved data, so startup waits (up to this long) for the
+# first refresh rather than serving the old bundled snapshot to the first visitors.
+FIRST_REFRESH_TIMEOUT_SECONDS = 60
 
 
-async def _refresh_forever(app: FastAPI, client: httpx.AsyncClient, path: Path) -> None:
+async def _refresh_forever(app: FastAPI, client: httpx.AsyncClient, path: Path, first_done: asyncio.Event) -> None:
     while True:
         try:
             labs = load_labs()  # re-read each time, so labs.toml edits apply at the next refresh
             app.state.refresh = await refresh(current_state(app), client, labs, path)
         except Exception:  # the loop must never die; the next attempt is in 24 h
             log.exception("Refresh failed")
+        first_done.set()
         await asyncio.sleep(REFRESH_INTERVAL_SECONDS)
 
 
@@ -43,8 +47,15 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         yield
         return
     async with httpx.AsyncClient(timeout=20, follow_redirects=True) as client:
-        task = asyncio.create_task(_refresh_forever(app, client, path))
+        first_done = asyncio.Event()
+        task = asyncio.create_task(_refresh_forever(app, client, path, first_done))
         try:
+            if app.state.refresh.from_snapshot:
+                try:
+                    await asyncio.wait_for(first_done.wait(), FIRST_REFRESH_TIMEOUT_SECONDS)
+                except asyncio.TimeoutError:  # not the builtin on 3.10
+                    log.warning("First refresh still running after %ss; serving the snapshot meanwhile",
+                                FIRST_REFRESH_TIMEOUT_SECONDS)
             yield
         finally:
             task.cancel()
