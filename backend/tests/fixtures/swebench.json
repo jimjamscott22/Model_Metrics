@@ -1,0 +1,284 @@
+{
+ "leaderboards": [
+  {
+   "name": "Lite",
+   "results": [
+    {
+     "name": "ExpeRepair-v1.0 + Claude 4 Sonnet",
+     "model_display": "Claude 4 Sonnet",
+     "model_org": "Anthropic",
+     "resolved": 60.33,
+     "date": "2025-06-25",
+     "checked": false,
+     "reasoning_effort": null,
+     "os_model": false,
+     "tags": [
+      "Model: claude-4-sonnet-20250514",
+      "Model: o3-mini",
+      "Model: o4-mini",
+      "System: Attempts - 2+"
+     ]
+    },
+    {
+     "name": "Refact.ai Agent",
+     "model_display": "Multiple",
+     "model_org": "Anthropic",
+     "resolved": 60.0,
+     "date": "2025-04-25",
+     "checked": false,
+     "reasoning_effort": null,
+     "os_model": false,
+     "tags": [
+      "Model: claude-3-7-sonnet-20250219",
+      "Model: o4-mini",
+      "Org: Refact.ai",
+      "System: Attempts - 1"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Verified",
+   "results": [
+    {
+     "name": "Sonar Foundation Agent + Claude 4.5 Opus",
+     "model_display": "Claude 4.5 Opus",
+     "model_org": "Anthropic",
+     "resolved": 79.2,
+     "date": "2025-12-05",
+     "checked": false,
+     "reasoning_effort": null,
+     "os_model": false,
+     "tags": [
+      "Model: claude-opus-4-5",
+      "Org: Sonar",
+      "System: Attempts - 1"
+     ]
+    },
+    {
+     "name": "live-SWE-agent + Claude 4.5 Opus medium (20251101)",
+     "model_display": "Claude 4.5 Opus",
+     "model_org": "Anthropic",
+     "resolved": 79.2,
+     "date": "2025-12-15",
+     "checked": false,
+     "reasoning_effort": "medium",
+     "os_model": false,
+     "tags": [
+      "Model: claude-opus-4-5-20251101",
+      "Org: UIUC",
+      "System: Attempts - 1"
+     ]
+    },
+    {
+     "name": "Claude 4.5 Opus (high)",
+     "model_display": "Claude 4.5 Opus",
+     "model_org": "Anthropic",
+     "resolved": 76.8,
+     "date": "2026-02-17",
+     "checked": null,
+     "reasoning_effort": "high",
+     "os_model": false,
+     "tags": [
+      "Model: claude-4-5-opus",
+      "Org: Anthropic",
+      "System: Attempts - 1",
+      "Mini: 2.0.0"
+     ]
+    },
+    {
+     "name": "Gemini 3 Flash (high)",
+     "model_display": "Gemini 3 Flash",
+     "model_org": "Google DeepMind",
+     "resolved": 75.8,
+     "date": "2026-02-17",
+     "checked": null,
+     "reasoning_effort": "high",
+     "os_model": false,
+     "tags": [
+      "Model: gemini-3-flash-preview",
+      "Org: Google DeepMind",
+      "System: Attempts - 1",
+      "Mini: 2.0.0"
+     ]
+    },
+    {
+     "name": "MiniMax M2.5 (high)",
+     "model_display": "MiniMax M2.5",
+     "model_org": "Minimax",
+     "resolved": 75.8,
+     "date": "2026-02-17",
+     "checked": null,
+     "reasoning_effort": "high",
+     "os_model": true,
+     "tags": [
+      "Model: minimax-m2.5",
+      "Org: Minimax",
+      "System: Attempts - 1",
+      "Mini: 2.0.0"
+     ]
+    },
+    {
+     "name": "Claude 4.6 Opus",
+     "model_display": "Claude 4.6 Opus",
+     "model_org": "Anthropic",
+     "resolved": 75.6,
+     "date": "2026-02-17",
+     "checked": null,
+     "reasoning_effort": null,
+     "os_model": false,
+     "tags": [
+      "Model: claude-opus-4-6",
+      "Org: Anthropic",
+      "System: Attempts - 1",
+      "Mini: 2.0.0"
+     ]
+    },
+    {
+     "name": "Claude 4.5 Opus (20251101) (medium)",
+     "model_display": "Claude 4.5 Opus",
+     "model_org": "Anthropic",
+     "resolved": 74.4,
+     "date": "2025-11-24",
+     "checked": true,
+     "reasoning_effort": "medium",
+     "os_model": false,
+     "tags": [
+      "Model: claude-opus-4-5-20251101",
+      "Org: Anthropic",
+      "System: Attempts - 1",
+      "Mini: 1.16.0"
+     ]
+    },
+    {
+     "name": "GLM 5 (high)",
+     "model_display": "GLM 5",
+     "model_org": "Z-AI",
+     "resolved": 72.8,
+     "date": "2026-02-17",
+     "checked": null,
+     "reasoning_effort": "high",
+     "os_model": true,
+     "tags": [
+      "Model: glm-5",
+      "Org: Z-AI",
+      "System: Attempts - 1",
+      "Mini: 2.0.0"
+     ]
+    },
+    {
+     "name": "GPT 5.2 (high)",
+     "model_display": "GPT 5.2",
+     "model_org": "OpenAI",
+     "resolved": 72.8,
+     "date": "2026-02-17",
+     "checked": null,
+     "reasoning_effort": "high",
+     "os_model": false,
+     "tags": [
+      "Model: gpt-5-2",
+      "Org: OpenAI",
+      "System: Attempts - 1",
+      "Mini: 2.0.0"
+     ]
+    },
+    {
+     "name": "GPT 5.2 (2025-12-11) (high)",
+     "model_display": "GPT 5.2",
+     "model_org": "OpenAI",
+     "resolved": 71.8,
+     "date": "2025-12-11",
+     "checked": null,
+     "reasoning_effort": "high",
+     "os_model": false,
+     "tags": [
+      "Model: gpt-5.2-2025-12-11",
+      "Org: OpenAI",
+      "System: Attempts - 1",
+      "Mini: 1.17.2"
+     ]
+    },
+    {
+     "name": "DeepSeek V3.2 (high)",
+     "model_display": "DeepSeek V3.2",
+     "model_org": "DeepSeek",
+     "resolved": 70.0,
+     "date": "2026-02-17",
+     "checked": null,
+     "reasoning_effort": "high",
+     "os_model": true,
+     "tags": [
+      "Model: deepseek-v3.2",
+      "Org: DeepSeek",
+      "System: Attempts - 1",
+      "Mini: 2.0.0"
+     ]
+    },
+    {
+     "name": "Gemini 3 Pro",
+     "model_display": "Gemini 3 Pro",
+     "model_org": "Google DeepMind",
+     "resolved": 69.6,
+     "date": "2026-02-26",
+     "checked": null,
+     "reasoning_effort": "high",
+     "os_model": false,
+     "tags": [
+      "Model: gemini-3-pro-preview",
+      "Org: Google DeepMind",
+      "System: Attempts - 1",
+      "Mini: 2.0.0"
+     ]
+    },
+    {
+     "name": "GPT 5.2 (2025-12-11)",
+     "model_display": "GPT 5.2",
+     "model_org": "OpenAI",
+     "resolved": 69.0,
+     "date": "2025-12-11",
+     "checked": null,
+     "reasoning_effort": null,
+     "os_model": false,
+     "tags": [
+      "Model: gpt-5.2-2025-12-11",
+      "Org: OpenAI",
+      "System: Attempts - 1",
+      "Mini: 1.17.2"
+     ]
+    },
+    {
+     "name": "Kimi K2 Thinking",
+     "model_display": "Kimi K2 Thinking",
+     "model_org": "Moonshot AI",
+     "resolved": 63.4,
+     "date": "2025-12-10",
+     "checked": true,
+     "reasoning_effort": null,
+     "os_model": true,
+     "tags": [
+      "Model: Kimi-K2-Thinking",
+      "Org: Moonshot AI",
+      "System: Attempts - 1",
+      "Mini: 1.17.2"
+     ]
+    },
+    {
+     "name": "GPT 5 mini",
+     "model_display": "GPT 5 mini",
+     "model_org": "OpenAI",
+     "resolved": 56.2,
+     "date": "2026-02-17",
+     "checked": null,
+     "reasoning_effort": null,
+     "os_model": false,
+     "tags": [
+      "Model: gpt-5-mini-2025-08-07",
+      "Org: OpenAI",
+      "System: Attempts - 1",
+      "Mini: 2.0.0"
+     ]
+    }
+   ]
+  }
+ ]
+}

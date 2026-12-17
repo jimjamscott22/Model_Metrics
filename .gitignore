@@ -25,3 +25,6 @@ htmlcov/
 
 # OS cruft
 .DS_Store
+
+# Backend refresh output (last-known-good data)
+backend/data/

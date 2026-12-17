@@ -1,0 +1,83 @@
+# Tracked labs: one row per lab on the dashboard.
+#
+# vendor   Models.dev provider key. Only that provider's
+#          models are considered, so third-party fine-tunes never match.
+# flagship Regex matched against the catalogue display name.
+#          The newest matching model becomes the lab's row. Previews are allowed.
+# exclude  Optional regexes; a name matching any of them is skipped.
+# hue      Optional OKLCH hue (0-360). Labs without one get a free hue automatically.
+#
+# See "Builder decisions" in docs/superpowers/specs/2026-12-12-auto-update-frontier-models-design.md
+# for why each pattern picks the line it does.
+
+[[lab]]
+name = "Anthropic"
+vendor = "anthropic"
+hue = 35
+open = false
+flagship = '^Claude Fable \d+(\.\d+)?( Preview)?$'
+
+[[lab]]
+name = "OpenAI"
+vendor = "openai"
+hue = 150
+open = false
+flagship = '^GPT-\d+(\.\d+)? Astra( Preview)?$'
+
+[[lab]]
+name = "Google"
+vendor = "google"
+# Keep the owner-selected Argon line while Models.dev marks it deprecated.
+allow_deprecated = true
+hue = 220
+open = false
+flagship = '^Gemini \d+(\.\d+)? Argon( Preview)?$'
+
+[[lab]]
+name = "xAI"
+vendor = "xai"
+hue = 0
+open = false
+flagship = '^Grok \d+(\.\d+)?( Preview)?$'
+
+[[lab]]
+name = "Meta"
+vendor = "meta"
+hue = 255
+open = true
+flagship = '^(?:Muse Wonder|Llama \d+(\.\d+)? (Maverick|Behemoth))( Preview)?$'
+
+[[lab]]
+name = "DeepSeek"
+vendor = "deepseek"
+hue = 190
+open = true
+flagship = '^DeepSeek V\d+(\.\d+)? Pro( \d{4})?( Preview)?$'
+
+[[lab]]
+name = "Alibaba"
+vendor = "alibaba"
+hue = 290
+open = true
+flagship = '^Qwen ?\d+(\.\d+)? Max( \(\d{4}\))?( Preview)?$'
+
+[[lab]]
+name = "Zhipu"
+vendor = "zai"
+hue = 95
+open = true
+flagship = '^GLM[- ]?\d+(\.\d+)?( Preview)?$'
+
+[[lab]]
+name = "MiniMax"
+vendor = "minimax"
+hue = 325
+open = true
+flagship = '^MiniMax[- ]M\d+(\.\d+)?( Preview)?$'
+
+[[lab]]
+name = "Mistral AI"
+vendor = "mistral"
+hue = 60
+open = true
+flagship = '^Mistral Large \d+( \d{4})?( Preview)?$'
