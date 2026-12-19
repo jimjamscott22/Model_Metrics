@@ -8,6 +8,12 @@
     "name": "OpenAI",
     "doc": "https://platform.openai.com/docs/models",
     "models": {
+      "gpt-6.2-sol": {
+        "name": "GPT-6.2 Sol",
+        "release_date": "2026-11-17",
+        "limit": {"context": 1050000},
+        "cost": {"input": 2, "output": 10}
+      },
       "gpt-6.3-astra": {
         "id": "gpt-6.3-astra",
         "name": "GPT-6.3 Astra",

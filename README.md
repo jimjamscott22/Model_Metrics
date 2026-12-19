@@ -42,7 +42,7 @@ Then open **<http://127.0.0.1:8420/>** — the backend serves the dashboard itse
 `backend/app/main.py` does two things:
 
 - Serves the API: `GET /v1/benchmarks/latest` (see `app/routers/benchmarks.py`), returning the current rows shaped per `app/schemas.py`, with an `X-Data-Refreshed-At` header once data has been fetched.
-- Refreshes the data: at startup and then every 24 h, an in-process task (`app/refresh.py`) picks each tracked lab's newest flagship and fills in public scores. See **Data & accuracy** below.
+- Refreshes the data: at startup and then every 24 h, an in-process task (`app/refresh.py`) picks the newest model in each tracked family and fills in public scores. See **Data & accuracy** below.
 - Serves the dashboard: `GET /` returns `LLM Benchmark Dashboard (standalone).html` directly, so the page and the API share an origin.
 
 The dashboard's `BENCHMARK_API_URL` is set to the relative path `/v1/benchmarks/latest`, so it resolves against whatever origin serves the page — no host/port to hardcode. On load it shows a **Loading…** badge, then flips to **Live** once the fetch resolves. If the API is unreachable, it falls back to the bundled snapshot and shows **Snapshot (API unreachable)**.
@@ -58,7 +58,7 @@ See **[API Integration Guide](docs/API-Integration-Guide.md)** for the exact res
 
 ## Data & accuracy
 
-**Live data refreshes daily.** The backend tracks one flagship per lab: the newest model in the [Models.dev](https://models.dev/api.json) catalogue that matches the lab's pattern in `backend/app/labs.toml`. Scores come from public sources, with no API keys:
+**Live data refreshes daily.** The backend tracks one model per family, including GPT Astra and Sol for OpenAI and Claude Fable, Sonnet and Opus for Anthropic. Each row uses the newest model in the [Models.dev](https://models.dev/api.json) catalogue that matches the family's pattern in `backend/app/labs.toml`. Scores come from public sources, with no API keys:
 
 | Field | Source |
 |---|---|
@@ -73,7 +73,7 @@ No number is ever guessed or borrowed from another model: a score no source publ
 
 If a source fails, its fields keep their last fetched values for the same model; if the whole refresh fails, the last good result stays. Each good refresh is saved to `backend/data/latest.json` (gitignored) and loaded at startup. The bundled snapshot in `app/data.py` is only served before the first successful refresh.
 
-**Add a lab or fix a renamed model line** by editing `backend/app/labs.toml`: one `[[lab]]` entry per lab with its Models.dev provider key in `vendor` and a `flagship` regex (`hue` is optional; labs without one get a free colour automatically). The change applies at the next refresh; restart the backend to apply it now. If a pattern stops matching, the lab keeps its last row and a warning naming the lab and pattern appears in the server log.
+**Add a lab or fix a renamed model line** by editing `backend/app/labs.toml`: one `[[lab]]` entry per lab with its Models.dev provider key in `vendor` and a `flagship` regex (`hue` is optional; labs without one get a free colour automatically). Add non-overlapping regexes to the optional `families` array for additional rows from the same lab. The change applies at the next refresh; restart the backend to apply it now. If a pattern stops matching, the affected family keeps its last fetched row and a warning naming the lab and pattern appears in the server log.
 
 Environment variables:
 

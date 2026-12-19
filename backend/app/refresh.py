@@ -2,7 +2,7 @@
 
 Rules (see the design spec, section 3):
 - If the catalogue fails, nothing changes.
-- A lab with no catalogue match keeps its previous *fetched* row, or is omitted.
+- A family with no catalogue match keeps its previous *fetched* row, or is omitted.
 - A failed score source leaves that field at its previous fetched value for the same
   model id, else None. Snapshot values are never mixed into fetched rows.
 - Each successful refresh is written atomically to latest.json.
@@ -27,7 +27,7 @@ from app.labs import LabConfig, assign_hues
 from app.merge import build_model
 from app.schemas import BenchmarkModel
 from app.selection import select_flagship
-from app.sources.catalogue import fetch_catalogue
+from app.sources.catalogue import CatalogueEntry, fetch_catalogue
 from app.sources.scores import SCORE_SOURCES, ScoreEntry
 
 log = logging.getLogger(__name__)
@@ -151,36 +151,23 @@ async def refresh(state: RefreshState, client: httpx.AsyncClient, labs: list[Lab
             scores[name] = result
             sources[name] = SourceStatus(ok=True, at=now)
 
-    previous = {} if state.from_snapshot else {m.lab: m for m in state.models}
+    previous = [] if state.from_snapshot else state.models
     hues = assign_hues(labs)
     models: list[BenchmarkModel] = []
-    for lab in labs:
-        selected = select_flagship(lab, catalogue)
-        old = previous.get(lab.name)
-        if selected is None:
-            if old is not None:
-                log.warning("No catalogue model matches lab %s (pattern %r); keeping its previous row %s",
-                            lab.name, lab.flagship.pattern, old.name)
-                models.append(old.model_copy(update={"hue": hues[lab.name]}))
-            else:
-                log.warning("No catalogue model matches lab %s (pattern %r); lab omitted", lab.name, lab.flagship.pattern)
-            continue
-
-        entry, preview = selected
-        model = build_model(lab, hues[lab.name], entry, preview, scores)
-        update: dict[str, object] = {}
-        variants = dict(model.variants)
-        for name in failed:
-            if old is not None and old.id == model.id:
-                update[name] = getattr(old, name)
-                if name in old.variants:
-                    variants[name] = old.variants[name]
-        for name in scores:
-            if getattr(model, name) is None:
-                log.info("No %s score published for %s", name, model.name)
-        if update:
-            model = model.model_copy(update={**update, "variants": variants})
-        models.append(model)
+    for provider in labs:
+        # Older caches contain only the primary row. Keep it even if the
+        # flagship pattern changes, without borrowing a sibling's scores.
+        cached = {}
+        for row in previous:
+            if row.lab == provider.name:
+                family = next((p for p in provider.families if p.search(row.name)), provider.flagship)
+                cached[family] = row
+        for pattern in (provider.flagship, *provider.families):
+            lab = dataclasses.replace(provider, flagship=pattern)
+            old = cached.get(pattern)
+            model = _refresh_family(lab, hues[lab.name], catalogue, scores, failed, old)
+            if model is not None:
+                models.append(model)
 
     if not models:
         log.error("Refresh produced no rows (check labs.toml patterns); keeping current data")
@@ -192,3 +179,38 @@ async def refresh(state: RefreshState, client: httpx.AsyncClient, labs: list[Lab
     except OSError as exc:
         log.error("Could not write %s: %s", path, _error_text(exc))
     return new_state
+
+
+def _refresh_family(
+    lab: LabConfig,
+    hue: int,
+    catalogue: list[CatalogueEntry],
+    scores: dict[str, list[ScoreEntry]],
+    failed: set[str],
+    old: BenchmarkModel | None,
+) -> BenchmarkModel | None:
+    selected = select_flagship(lab, catalogue)
+    if selected is None:
+        if old is not None:
+            log.warning("No catalogue model matches lab %s (pattern %r); keeping its previous row %s",
+                        lab.name, lab.flagship.pattern, old.name)
+            return old.model_copy(update={"hue": hue})
+        else:
+            log.warning("No catalogue model matches lab %s (pattern %r); family omitted", lab.name, lab.flagship.pattern)
+        return None
+
+    entry, preview = selected
+    model = build_model(lab, hue, entry, preview, scores)
+    update: dict[str, object] = {}
+    variants = dict(model.variants)
+    for name in failed:
+        if old is not None and old.id == model.id:
+            update[name] = getattr(old, name)
+            if name in old.variants:
+                variants[name] = old.variants[name]
+    for name in scores:
+        if getattr(model, name) is None:
+            log.info("No %s score published for %s", name, model.name)
+    if update:
+        model = model.model_copy(update={**update, "variants": variants})
+    return model

@@ -1,4 +1,4 @@
-# Tracked labs: one row per lab on the dashboard.
+# Tracked labs: one flagship plus one row per additional family.
 #
 # vendor   Models.dev provider key. Only that provider's
 #          models are considered, so third-party fine-tunes never match.
@@ -16,6 +16,10 @@ vendor = "anthropic"
 hue = 35
 open = false
 flagship = '^Claude Fable \d+(\.\d+)?( Preview)?$'
+families = [
+  '^Claude Sonnet \d+(\.\d+)?( Preview)?$',
+  '^Claude Opus \d+(\.\d+)?( Preview)?$',
+]
 
 [[lab]]
 name = "OpenAI"
@@ -23,6 +27,7 @@ vendor = "openai"
 hue = 150
 open = false
 flagship = '^GPT-\d+(\.\d+)? Astra( Preview)?$'
+families = ['^GPT-\d+(\.\d+)? Sol( Preview)?$']
 
 [[lab]]
 name = "Google"

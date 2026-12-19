@@ -13,4 +13,7 @@ SNAPSHOT_MODELS: list[BenchmarkModel] = [
     BenchmarkModel(id="glm52", name="GLM-5.2", lab="Zhipu", open=True, hue=95, released="May 2026", overall=1421, coding=70.8, longctx=70, reasoning=80.5, vision=81.2, context=128000, cost=0.50, speed=115),
     BenchmarkModel(id="minimax", name="MiniMax M2.5", lab="MiniMax", open=True, hue=325, released="Mar 2026", overall=1405, coding=68.2, longctx=68, reasoning=78.2, vision=77.5, context=200000, cost=0.45, speed=135),
     BenchmarkModel(id="mistral3", name="Mistral Large 3", lab="Mistral AI", open=True, hue=60, released="Jan 2026", overall=1415, coding=65.7, longctx=71, reasoning=79.0, vision=79.8, context=256000, cost=2.20, speed=100),
+    BenchmarkModel(id="gpt-6-2-sol", name="GPT-6.2 Sol", lab="OpenAI", open=False, hue=150, released="Nov 2026", overall=1414.7, variants={"overall": "GPT-6.2 Sol (Max)"}, context=1050000, cost=4.00),
+    BenchmarkModel(id="claude-sonnet-5-5", name="Claude Sonnet 5.5", lab="Anthropic", open=False, hue=35, released="Sep 2026", overall=1469.3, variants={"overall": "Claude Sonnet 5.5 (xHigh)"}, context=1000000, cost=4.00),
+    BenchmarkModel(id="claude-opus-5-5", name="Claude Opus 5.5", lab="Anthropic", open=False, hue=35, released="Sep 2026", overall=1511.2, variants={"overall": "Claude Opus 5.5 (High)"}, context=1000000, cost=8.00),
 ]

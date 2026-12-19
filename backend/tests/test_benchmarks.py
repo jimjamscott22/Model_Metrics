@@ -19,7 +19,7 @@ def test_get_latest_benchmarks_returns_expected_shape(client):
 
     models = response.json()
     assert isinstance(models, list)
-    assert len(models) == 10
+    assert len(models) == 13
 
     expected_fields = {
         "id", "name", "lab", "open", "hue", "released",
